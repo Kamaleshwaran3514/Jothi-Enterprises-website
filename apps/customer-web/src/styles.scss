@@ -204,6 +204,8 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 .card { min-width: 0; }
 button, a.btn-primary, a.btn-ghost { -webkit-tap-highlight-color: transparent; }
 
+@media (max-width: 600px) { main { padding-bottom: 72px; } }
+
 @include down($bp-sm) {
   .section-head p { font-size: 1rem; }
   .row-actions, .dialog-actions { display: grid; gap: $space-3; }

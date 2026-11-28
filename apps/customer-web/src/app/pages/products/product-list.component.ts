@@ -3,11 +3,11 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CategoryTile, Product } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
-import { ProductCardComponent } from '../../shared/product-card/product-card.component';
+import { ProductCarouselComponent } from '../../shared/product-carousel/product-carousel.component';
 
 @Component({
   selector: 'app-product-list',
-  imports: [ReactiveFormsModule, ProductCardComponent],
+  imports: [ReactiveFormsModule, ProductCarouselComponent],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
 })
@@ -22,9 +22,6 @@ export class ProductListComponent implements OnInit {
   readonly loading = signal(true);
   readonly error = signal(false);
   readonly total = signal(0);
-  readonly page = signal(0);
-  readonly totalPages = signal(0);
-  readonly pageSize = 12;
   readonly filtersOpen = signal(false);
 
   readonly filters = this.fb.nonNullable.group({
@@ -49,30 +46,17 @@ export class ProductListComponent implements OnInit {
         maxPrice: params.get('maxPrice') ?? '',
         sort: params.get('sort') ?? 'newest',
       });
-      this.page.set(Number(params.get('page') ?? 0));
       this.load();
     });
   }
 
-  get pages(): number[] {
-    return Array.from({ length: this.totalPages() }, (_, index) => index);
-  }
-
   apply(): void {
-    const queryParams = this.buildQueryParams();
-    queryParams['page'] = 0;
-    void this.router.navigate(['/products'], { queryParams });
+    void this.router.navigate(['/products'], { queryParams: this.buildQueryParams() });
   }
 
   clear(): void {
     this.filters.reset({ category: '', q: '', minPrice: '', maxPrice: '', sort: 'newest' });
     void this.router.navigate(['/products']);
-  }
-
-  goToPage(page: number): void {
-    void this.router.navigate(['/products'], {
-      queryParams: { ...this.buildQueryParams(), page },
-    });
   }
 
   private load(): void {
@@ -86,13 +70,12 @@ export class ProductListComponent implements OnInit {
       minPrice: values.minPrice ? Number(values.minPrice) : undefined,
       maxPrice: values.maxPrice ? Number(values.maxPrice) : undefined,
       sort: values.sort,
-      page: this.page(),
-      size: this.pageSize,
+      page: 0,
+      size: 50,
     }).subscribe({
       next: (result) => {
         this.items.set(result.content);
         this.total.set(result.totalElements);
-        this.totalPages.set(result.totalPages);
         this.loading.set(false);
       },
       error: () => {

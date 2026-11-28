@@ -1,0 +1,49 @@
+@use 'tokens' as *;
+
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: $space-2;
+
+  // Soft fade at both edges so cards enter and leave smoothly.
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.carousel__track {
+  display: flex;
+  width: max-content;
+  animation: product-slide var(--slide-duration, 90s) linear infinite;
+  will-change: transform;
+}
+
+.carousel--paused .carousel__track,
+.carousel:hover .carousel__track,
+.carousel:focus-within .carousel__track {
+  animation-play-state: paused;
+}
+
+.carousel__group {
+  display: flex;
+  flex: none;
+  gap: $space-5;
+  padding-right: $space-5;
+
+  app-product-card {
+    display: block;
+    flex: none;
+    width: clamp(230px, 34vw, 310px);
+  }
+}
+
+@keyframes product-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .carousel__track { animation: none; }
+  .carousel__group app-product-card { scroll-snap-align: start; }
+}

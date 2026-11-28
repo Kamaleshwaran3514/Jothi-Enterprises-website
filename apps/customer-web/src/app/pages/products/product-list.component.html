@@ -78,21 +78,7 @@
             <button class="btn-primary" type="button" (click)="clear()">Clear filters</button>
           </div>
         } @else {
-          <div class="grid">
-            @for (product of items(); track product.id) {
-              <app-product-card [product]="product" />
-            }
-          </div>
-
-          @if (totalPages() > 1) {
-            <nav class="pagination" aria-label="Pagination">
-              <button type="button" [disabled]="page() === 0" (click)="goToPage(page() - 1)">← Previous</button>
-              @for (p of pages; track p) {
-                <button type="button" [class.active]="p === page()" (click)="goToPage(p)">{{ p + 1 }}</button>
-              }
-              <button type="button" [disabled]="page() >= totalPages() - 1" (click)="goToPage(page() + 1)">Next →</button>
-            </nav>
-          }
+          <app-product-carousel [products]="items()" />
         }
       </div>
     </div>

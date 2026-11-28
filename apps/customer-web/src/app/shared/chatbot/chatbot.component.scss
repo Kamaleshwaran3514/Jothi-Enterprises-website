@@ -148,6 +148,6 @@
 }
 
 @media (max-width: 480px) {
-  .chat-fab { right: $space-4; bottom: $space-4; width: 50px; height: 50px; }
-  .chat-panel { right: $space-3; bottom: calc($space-3 + 60px); }
+  .chat-fab { right: $space-4; bottom: calc($space-4 + 66px); width: 50px; height: 50px; }
+  .chat-panel { right: $space-3; bottom: calc($space-3 + 126px); }
 }

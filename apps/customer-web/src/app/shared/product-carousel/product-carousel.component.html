@@ -1,0 +1,17 @@
+<section class="carousel" [class.carousel--paused]="paused()"
+         (mouseenter)="paused.set(true)" (mouseleave)="paused.set(false)"
+         (touchstart)="paused.set(true)" (touchend)="paused.set(false)"
+         aria-label="Products">
+  <div class="carousel__track" [style.--slide-duration]="durationSeconds()">
+    <div class="carousel__group">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+    <div class="carousel__group" aria-hidden="true">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </div>
+</section>
