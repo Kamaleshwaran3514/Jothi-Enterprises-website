@@ -1,0 +1,54 @@
+<div class="dashboard-head">
+  <div>
+    <span class="eyebrow">Overview</span>
+    <h1>Jothi Enterprises dashboard</h1>
+    <p>Live figures from your single-seller store.</p>
+  </div>
+  <span class="status" [class.status--online]="backend() === 'online'" [class.status--offline]="backend() === 'offline'">
+    @switch (backend()) {
+      @case ('online') { Backend connected }
+      @case ('offline') { Backend offline }
+      @default { Checking backend… }
+    }
+  </span>
+  <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+</div>
+
+@if (error()) { <div class="form-alert">{{ error() }}</div> }
+@if (loading()) {
+  <div class="card loading">Loading dashboard…</div>
+} @else if (data(); as stats) {
+  <div class="metrics">
+    @for (metric of metrics(); track metric.label) {
+      <article class="card metric">
+        <span>{{ metric.label }}</span>
+        <strong>{{ metric.value }}</strong>
+        <small>{{ metric.note }}</small>
+      </article>
+    }
+  </div>
+
+  <section class="card recent">
+    <div class="recent__head">
+      <h2>Recent orders</h2>
+      <a routerLink="/orders">View all →</a>
+    </div>
+    @if (stats.recentOrders.length === 0) {
+      <p class="empty">No orders yet. They will appear here as customers check out.</p>
+    } @else {
+      <table>
+        <thead><tr><th>Order</th><th>Status</th><th>Payment</th><th class="right">Total</th></tr></thead>
+        <tbody>
+          @for (order of stats.recentOrders; track order.orderNumber) {
+            <tr>
+              <td><a [routerLink]="['/orders']">{{ order.orderNumber }}</a></td>
+              <td>{{ order.status }}</td>
+              <td>{{ order.paymentStatus }}</td>
+              <td class="right">₹{{ order.total }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+}

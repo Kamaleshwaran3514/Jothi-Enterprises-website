@@ -1,0 +1,33 @@
+@echo off
+set JAVA_HOME=C:\Program Files\Microsoft\jdk-21.0.13.102-hotspot
+set PATH=%JAVA_HOME%\bin;D:\opencode\tools\apache-maven-3.9.9\bin;%PATH%
+set SERVER_PORT=8080
+set CORS_ALLOWED_ORIGINS=http://localhost:4200,http://localhost:4201,http://localhost:4202,http://localhost,https://localhost
+set JOTHI_ADMIN_PHONE=9812345678
+set RAZORPAY_KEY_ID=rzp_test_U4nnele4hJXQYS
+set RAZORPAY_ENABLED=true
+set RAZORPAY_KEY_SECRET=xPFhh2t7G21UDaWTSQbtM71j
+set JOTHI_ADMIN_EMAIL=Jothienterprisesj@gmail.com
+set SMS_PROVIDER=dev
+set OTP_EMAIL_ENABLED=true
+set SMTP_HOST=127.0.0.1
+set SMTP_PORT=1025
+set SMTP_AUTH=false
+set SMTP_STARTTLS=false
+set OTP_EMAIL_FROM=no-reply@jothienterprises.example
+set "INVOICE_SELLER_NAME=Jothi Enterprises"
+set "INVOICE_SELLER_PHONE=9965178108"
+set "INVOICE_SELLER_GSTIN=33HHQPK5549Q1ZA"
+set "INVOICE_SELLER_ADDRESS=10/20 Thanga Vinayagar St|Thiruparankundram|Madurai"
+set "INVOICE_SELLER_EMAIL=Jothienterprisesj@gmail.com"
+set FIREBASE_ENABLED=true
+set FIREBASE_API_KEY=AIzaSyDX1WYb7WW-xH48msd9aKXwr_-9j0VsvxI
+set FIREBASE_AUTH_DOMAIN=jothi-enterprises-7f60d.firebaseapp.com
+set FIREBASE_PROJECT_ID=jothi-enterprises-7f60d
+set FIREBASE_APP_ID=1:540536791676:web:ee2789dd68b425180a1ff9
+set FIREBASE_STORAGE_BUCKET=jothi-enterprises-7f60d.firebasestorage.app
+set FIREBASE_MESSAGING_SENDER_ID=540536791676
+set FIREBASE_SERVICE_ACCOUNT_FILE=C:\Users\kamal\secrets\jothi-firebase.json
+set FIREBASE_GOOGLE_CLIENT_ID=540536791676-sfshg8valfo61591374sj4ectur4miku.apps.googleusercontent.com
+cd /d D:\opencode\jothi-enterprises\backend
+java -jar target\jothi-enterprises-backend-0.1.0-SNAPSHOT.jar --spring.profiles.active=local > otp-backend.log 2>&1

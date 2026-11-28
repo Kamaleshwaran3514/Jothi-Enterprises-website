@@ -1,0 +1,116 @@
+<section class="section">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/orders">Orders</a><span>/</span><span>Details</span></nav>
+
+    @if (paymentResult === 'success') {
+      <div class="form-success" role="status">Payment verified — your order is confirmed.</div>
+    } @else if (paymentResult === 'cod') {
+      <div class="form-success" role="status">Order confirmed with Cash on Delivery. Pay in cash when it arrives.</div>
+    } @else if (paymentResult === 'pending') {
+      <div class="notice" role="status">Your order was created. No payment has been taken because Razorpay is not configured.</div>
+    }
+
+    @if (loading()) {
+      <div class="state-box">Loading order…</div>
+    } @else if (error() || !order()) {
+      <div class="state-box"><strong>Order not found.</strong><a class="btn-primary" routerLink="/orders">Back to orders</a></div>
+    } @else if (order(); as order) {
+      <div class="head">
+        <div>
+          <span class="eyebrow">Order {{ order.orderNumber }}</span>
+          <h1>Thank you, your order is recorded</h1>
+          <p>Placed {{ order.createdAt | date: 'medium' }}</p>
+        </div>
+        <div class="badges">
+          <span class="pill">{{ order.status }}</span>
+          <span class="pill" [class.pill--paid]="order.paymentStatus === 'CAPTURED'">{{ order.paymentStatus }}</span>
+        </div>
+      </div>
+
+      @if (message()) { <div class="form-alert" role="status">{{ message() }}</div> }
+
+      <div class="detail-grid">
+        <div>
+          <article class="card block">
+            <h2>Items</h2>
+            @for (item of order.items; track item.sku) {
+              <div class="line">
+                <img [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.productName">
+                <div>
+                  <strong>{{ item.productName }}</strong>
+                  <span>{{ item.variantName }} · {{ item.sku }} · Qty {{ item.quantity }}</span>
+                </div>
+                <strong>₹{{ item.lineTotal }}</strong>
+              </div>
+            }
+          </article>
+
+          <article class="card block">
+            <h2>Delivery address</h2>
+            <pre>{{ order.addressSnapshot }}</pre>
+          </article>
+
+          <article class="card block" id="tracking">
+            <h2>Tracking</h2>
+            @if (order.shipment; as shipment) {
+              <p><strong>Status:</strong> {{ shipment.status }}</p>
+              <p><strong>Carrier:</strong> {{ shipment.carrier || 'To be assigned' }}</p>
+              <p><strong>Tracking number:</strong> {{ shipment.trackingNumber || 'Not available yet' }}</p>
+            } @else {
+              <p>Shipment details will appear once your order is packed and dispatched.</p>
+            }
+          </article>
+        </div>
+
+        <aside>
+          <article class="card block">
+            <h2>Payment summary</h2>
+            <dl>
+              <div><dt>Subtotal</dt><dd>₹{{ order.subtotal }}</dd></div>
+              @if (order.discount > 0) { <div><dt>Discount</dt><dd>− ₹{{ order.discount }}</dd></div> }
+              <div><dt>Delivery</dt><dd>{{ order.deliveryCharge === 0 ? 'FREE' : '₹' + order.deliveryCharge }}</dd></div>
+              <div><dt>GST</dt><dd>₹{{ order.tax }}</dd></div>
+              <div class="grand"><dt>Total</dt><dd>₹{{ order.total }}</dd></div>
+            </dl>
+            @if (order.payment; as payment) {
+              <p class="fine">Provider: {{ payment.provider }} · Status: {{ payment.status }}</p>
+              @if (payment.signatureVerified) { <p class="fine">Signature verified on the server.</p> }
+            }
+          </article>
+
+          <article class="card block actions">
+            <h2>Manage</h2>
+            <button class="btn-primary" type="button" (click)="downloadInvoice()">Download invoice (PDF)</button>
+            @if (order.status === 'PENDING_PAYMENT') {
+              <button class="btn-ghost" type="button" [disabled]="busy()" (click)="openCancelDialog()">Cancel order</button>
+            }
+            @if (order.paymentStatus === 'CAPTURED' && order.status !== 'REFUNDED') {
+              <button class="btn-ghost" type="button" [disabled]="busy()" (click)="requestRefund()">Request refund</button>
+            }
+            @for (refund of order.refunds; track refund.id) {
+              <p class="fine">Refund #{{ refund.id }} · {{ refund.status }} · ₹{{ refund.amount }}</p>
+            }
+            <a class="text-link" routerLink="/products">Continue shopping</a>
+          </article>
+        </aside>
+      </div>
+    }
+  </div>
+
+  @if (cancelDialog()) {
+    <div class="dialog-backdrop" role="presentation">
+      <div class="card dialog" role="dialog" aria-modal="true" aria-label="Cancel order">
+        <h2>Cancel this order?</h2>
+        <p>Tell us why you want to cancel.</p>
+        <label class="field">
+          <span>Reason</span>
+          <textarea rows="3" [value]="cancelReason()" (input)="cancelReason.set($any($event.target).value)" placeholder="e.g. Ordered by mistake"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="btn-primary" type="button" [disabled]="busy() || !cancelReason().trim()" (click)="cancel()">Confirm cancellation</button>
+          <button class="btn-ghost" type="button" (click)="closeCancelDialog()">Keep order</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

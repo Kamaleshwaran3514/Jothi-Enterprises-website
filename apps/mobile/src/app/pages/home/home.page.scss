@@ -1,0 +1,12 @@
+@use 'tokens' as *;
+.hero {
+  padding: clamp($space-4, 5vw, $space-7) clamp($space-3, 4vw, $space-4);
+  background: linear-gradient(160deg, $cream, $white);
+  display: grid; gap: $space-3; justify-items: start; border-radius: $radius-md;
+  min-width: 0; max-width: 100%;
+  h2 { font-size: clamp(1.25rem, 5vw, 1.6rem); margin: 0; overflow-wrap: anywhere; }
+  p { margin: 0; font-size: clamp(0.88rem, 3.4vw, 1rem); overflow-wrap: anywhere; max-width: 100%; }
+}
+.brand-mark { width: clamp(48px, 14vw, 60px); height: clamp(48px, 14vw, 60px); }
+.section-title { font-size: clamp(1rem, 4vw, 1.1rem); margin: $space-6 0 $space-3; }
+.chips button { white-space: normal; text-align: center; }

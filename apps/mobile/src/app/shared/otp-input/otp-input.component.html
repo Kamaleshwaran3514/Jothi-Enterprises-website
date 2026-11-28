@@ -1,0 +1,16 @@
+<div class="otp-input" role="group" aria-label="Six digit one-time password">
+  @for (digit of digits(); track $index) {
+    <input
+      #box
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      maxlength="1"
+      [value]="digit"
+      [attr.aria-label]="'OTP digit ' + ($index + 1)"
+      (input)="onInput($index, $event)"
+      (keydown)="onKeydown($index, $event)"
+      (paste)="onPaste($event)"
+    >
+  }
+</div>

@@ -1,0 +1,11 @@
+@use 'tokens' as *;
+.page-head { margin-bottom: $space-5; h1 { font-size: 1.8rem; margin: 0; } }
+.review { padding: $space-5; margin-bottom: $space-4; display: grid; gap: $space-2;
+  div:first-child { display: grid; gap: 2px; span { color: $muted; font-size: 0.8rem; } }
+  h3 { font-size: 1rem; margin: 0; }
+  p { color: $muted; font-size: 0.88rem; margin: 0; }
+}
+.rating { color: $gold; font-weight: 600; }
+.actions { margin-top: $space-3; }
+.small { min-height: 38px; font-size: 0.8rem; }
+.empty { padding: $space-6; color: $muted; }

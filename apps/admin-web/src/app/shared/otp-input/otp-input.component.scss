@@ -1,0 +1,18 @@
+@use 'tokens' as *;
+
+.otp-input { display: flex; gap: $space-2; flex-wrap: wrap; }
+input {
+  width: 46px;
+  height: 54px;
+  text-align: center;
+  font-family: $font-heading;
+  font-size: 1.4rem;
+  border: 1px solid $line;
+  border-radius: $radius-sm;
+  background: $white;
+  color: $forest;
+  caret-color: $forest;
+
+  &:focus { border-color: $herbal; outline: 2px solid rgba($herbal, 0.25); }
+}
+@media (max-width: 420px) { input { width: 40px; height: 48px; } }

@@ -1,0 +1,155 @@
+@use 'tokens' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ion-color-primary: #{$forest};
+  --ion-color-primary-rgb: 23, 77, 53;
+  --ion-color-primary-contrast: #{$white};
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #14432e;
+  --ion-color-primary-tint: #2d5a44;
+
+  --ion-color-secondary: #{$herbal};
+  --ion-color-secondary-rgb: 91, 140, 86;
+  --ion-color-secondary-contrast: #{$white};
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #506e4b;
+  --ion-color-secondary-tint: #6b9162;
+
+  --ion-color-tertiary: #{$gold};
+  --ion-color-tertiary-rgb: 217, 164, 65;
+  --ion-color-tertiary-contrast: #{$forest};
+  --ion-color-tertiary-contrast-rgb: 23, 77, 53;
+
+  --ion-background-color: #{$surface};
+  --ion-text-color: #{$ink};
+  --ion-font-family: #{$font-body};
+
+  --Jothi-cream: #{$cream};
+  --Jothi-forest: #{$forest};
+  --Jothi-gold: #{$gold};
+}
+
+ion-toolbar {
+  --background: #{$forest};
+  --color: #{$white};
+}
+
+ion-title { font-family: $font-heading; font-weight: 600; }
+
+h1, h2, h3 { font-family: $font-heading; color: $forest; overflow-wrap: anywhere; }
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+}
+
+.page {
+  padding: $space-4;
+}
+
+.price {
+  color: $forest;
+  font-weight: 700;
+}
+
+.muted { color: $muted; }
+
+.center-state {
+  display: grid;
+  place-items: center;
+  gap: $space-3;
+  min-height: 50vh;
+  text-align: center;
+  color: $muted;
+}
+
+/* Ionic's global CSS locks html/body scrolling; routed pages are plain HTML now. */
+html, body {
+  height: auto !important;
+  min-height: 100%;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Plain mobile UI helpers (Ionic components are not used in routed pages) */
+.page { padding: $space-4; min-height: 100vh; background: $white; }
+.appbar {
+  display: flex; align-items: center; justify-content: space-between; gap: $space-2;
+  padding: $space-2 0 $space-3; border-bottom: 1px solid $line; margin-bottom: $space-4;
+  min-height: 56px;
+  h1, h2 { font-size: 1.15rem; margin: 0; }
+}
+.back {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 76px; padding: 0 $space-3;
+  border: 0; border-radius: $radius-sm; background: transparent;
+  color: $forest; font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer;
+
+  &:active { background: $cream; }
+}
+.list { display: grid; gap: $space-3; }
+.list-item {
+  @include card;
+  display: flex; align-items: center; gap: $space-3;
+  padding: $space-3; text-decoration: none; color: $ink;
+  .thumb { width: 60px; height: 60px; object-fit: cover; border-radius: $radius-sm; background: $cream; }
+  .grow { flex: 1; min-width: 0; }
+  h3 { margin: 0 0 2px; font-size: 1rem; }
+  p { margin: 0; font-size: 0.82rem; color: $muted; }
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 $space-5; border: 0; border-radius: $radius-pill;
+  background: $forest; color: $white; font-weight: 600; text-decoration: none; cursor: pointer;
+  &:disabled { opacity: 0.5; }
+  &--block { display: flex; width: 100%; }
+  &--outline { background: transparent; color: $forest; border: 1px solid $forest; }
+  &--small { min-height: 36px; padding: 0 $space-3; font-size: 0.8rem; }
+}
+.input {
+  width: 100%; min-height: 44px; padding: 0 $space-3;
+  border: 1px solid $line; border-radius: $radius-sm; background: $white; color: $ink;
+  &::placeholder { color: $muted; }
+  &:focus { border-color: $herbal; outline: 2px solid rgba($herbal, 0.2); }
+}
+.chips { display: flex; flex-wrap: wrap; gap: $space-2; }
+.card { @include card; padding: $space-4; }
+.price { color: $forest; font-weight: 700; }
+.muted { color: $muted; }
+.center-state { display: grid; place-items: center; gap: $space-3; min-height: 40vh; text-align: center; color: $muted; }
+
+/* Responsive across phone, tablet, foldable and desktop ratios. */
+:root { font-size: clamp(14px, 3.6vw, 16px); }
+html, body { overflow-x: hidden; }
+img, svg, video { max-width: 100%; height: auto; }
+input, select, textarea, button { max-width: 100%; }
+
+.page {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp($space-3, 4vw, $space-5);
+  padding-top: max(clamp($space-3, 4vw, $space-5), env(safe-area-inset-top));
+  padding-bottom: max(clamp($space-3, 4vw, $space-5), env(safe-area-inset-bottom));
+  overflow-x: clip;
+}
+
+.appbar { flex-wrap: wrap; }
+.appbar h1, .appbar h2 { font-size: clamp(1.05rem, 4vw, 1.3rem); }
+
+.list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.list-item { padding: clamp($space-2, 3vw, $space-3); }
+.list-item .thumb { width: clamp(48px, 12vw, 64px); height: clamp(48px, 12vw, 64px); }
+.list-item h3 { font-size: clamp(0.94rem, 3.4vw, 1.05rem); overflow-wrap: anywhere; }
+.list-item h3, .list-item p { white-space: normal; }
+
+.btn, .back { min-height: 44px; }
+.chips { gap: clamp($space-1, 2vw, $space-2); }
+
+@media (max-width: 360px) {
+  .page { padding-inline: $space-2; }
+  .list-item .grow { min-width: 0; }
+  .list-item h3, .list-item p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

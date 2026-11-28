@@ -1,0 +1,38 @@
+<div class="page auth-page">
+  <div class="appbar"><a routerLink="/tabs/profile" class="back">← Back</a><h2>Sign in</h2></div>
+  <img src="brand/logo.svg" alt="Jothi Enterprises" class="logo">
+
+  @if (stage() === 'mobile') {
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in with your registered mobile number or email.</p>
+    <div class="channel-switch">
+      <button type="button" [class.active]="channel() === 'mobile'" (click)="selectChannel('mobile')">Mobile</button>
+      <button type="button" [class.active]="channel() === 'email'" (click)="selectChannel('email')">Email</button>
+    </div>
+    @if (error()) { <p class="error">{{ error() }}</p> }
+    <form [formGroup]="form" (ngSubmit)="sendOtp()" novalidate class="auth-form">
+      @if (channel() === 'mobile') {
+        <input class="je-input" formControlName="mobile" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
+      } @else {
+        <input class="je-input" formControlName="email" type="email" placeholder="Email address">
+      }
+      <button class="je-button" type="submit" [disabled]="busy()">{{ busy() ? 'Sending OTP…' : 'Send OTP' }}</button>
+    </form>
+    <a class="je-button je-button--clear" routerLink="/firebase-login">Sign in with Google / Firebase phone code</a>
+    <a class="je-button je-button--clear" routerLink="/free-login">Sign in free with authenticator / email link</a>
+    <a class="je-button je-button--clear" routerLink="/register">Create account</a>
+  } @else {
+    <h1>Verify your number</h1>
+    <p class="muted">OTP sent to {{ destination() }}.</p>
+    @if (notice()) { <p class="success">{{ notice() }}</p> }
+    @if (error()) { <p class="error">{{ error() }}</p> }
+    <app-otp-input [value]="otp()" (valueChange)="otp.set($event)"></app-otp-input>
+    <button class="je-button" type="button" [disabled]="busy() || otp().length !== 6" (click)="verify()">
+      {{ busy() ? 'Verifying…' : 'Verify & sign in' }}
+    </button>
+    <div class="resend">
+      <button class="je-button je-button--clear" type="button" [disabled]="countdown() > 0 || busy()" (click)="resend()">Resend OTP</button>
+      @if (countdown() > 0) { <span class="muted">Available in {{ countdown() }}s</span> }
+    </div>
+  }
+</div>

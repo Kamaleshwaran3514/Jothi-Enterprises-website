@@ -1,0 +1,78 @@
+<div class="page-head">
+  <div><span class="eyebrow">Catalogue</span><h1>Products</h1></div>
+  <div class="row-actions">
+    <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+    <button class="btn-primary" type="button" (click)="openNew()">+ New product</button>
+  </div>
+</div>
+
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+
+@if (showForm()) {
+  <form class="card panel" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <h2>{{ editingId() ? 'Edit product' : 'New product' }}</h2>
+    <div class="grid2">
+      <label>Name<input type="text" formControlName="name"></label>
+      <label>Slug<input type="text" formControlName="slug"></label>
+      <label>Category
+        <select formControlName="categoryId">
+          <option value="">None</option>
+          @for (category of categories(); track category.id) { <option [value]="category.id">{{ category.name }}</option> }
+        </select>
+      </label>
+      <label>Brand<input type="text" formControlName="brand"></label>
+      <label>Price (₹)<input type="number" formControlName="price" min="0.01"></label>
+      <label>Compare-at price<input type="number" formControlName="compareAtPrice"></label>
+      <label class="wide">Short description<input type="text" formControlName="shortDescription"></label>
+      <label class="wide">Description<textarea rows="3" formControlName="description"></textarea></label>
+      <label class="wide">Image URL<input type="text" formControlName="imageUrl"></label>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" formControlName="active"> Active</label>
+      <label><input type="checkbox" formControlName="featured"> Featured</label>
+      <label><input type="checkbox" formControlName="newArrival"> New arrival</label>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" type="submit">Save product</button>
+      <button class="btn-ghost" type="button" (click)="closeForm()">Cancel</button>
+    </div>
+  </form>
+}
+
+@if (loading()) {
+  <div class="card empty">Loading products…</div>
+} @else {
+  <div class="card table-wrap">
+    <table>
+      <thead><tr><th>Product</th><th>Category</th><th class="right">Price</th><th class="right">Stock</th><th>Flags</th><th></th></tr></thead>
+      <tbody>
+        @for (product of products(); track product.id) {
+          <tr>
+            <td><strong>{{ product.name }}</strong><br><small>{{ product.slug }}</small></td>
+            <td>{{ product.categoryName || '—' }}</td>
+            <td class="right">₹{{ product.price }}</td>
+            <td class="right">{{ product.stock }}</td>
+            <td>
+              @if (product.featured) { <span class="tag">Featured</span> }
+              @if (product.newArrival) { <span class="tag">New</span> }
+              @if (!product.active) { <span class="tag tag--off">Hidden</span> }
+            </td>
+            <td class="actions">
+              <button type="button" (click)="adjust(product, 10)" title="Add 10 stock">+10</button>
+              <button type="button" [disabled]="product.stock === 0" (click)="adjust(product, -1)" title="Remove 1 stock">−1</button>
+              <button type="button" (click)="edit(product)">Edit</button>
+              <button type="button" class="danger" (click)="remove(product)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">No products yet.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <button class="btn-ghost" type="button" [disabled]="page() === 0" (click)="nextPage(-1)">Previous</button>
+    <span>Page {{ page() + 1 }} / {{ max(1, totalPages()) }}</span>
+    <button class="btn-ghost" type="button" [disabled]="page() + 1 >= totalPages()" (click)="nextPage(1)">Next</button>
+  </div>
+}

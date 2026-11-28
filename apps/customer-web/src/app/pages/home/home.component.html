@@ -1,0 +1,225 @@
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Jothi Enterprises · Herbal &amp; Natural</span>
+      <h1>Nature's goodness, <em>carefully crafted.</em></h1>
+      <p>
+        Discover pure herbal products made with integrity. From farm to doorstep, every item is
+        chosen for quality — so your everyday wellness feels naturally good.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#products">Shop the collection</a>
+        <a class="btn-ghost" routerLink="/about">Our story</a>
+      </div>
+      <div class="hero-points">
+        <span>✓ 100% natural</span>
+        <span>✓ Single seller</span>
+        <span>✓ Pan-India delivery</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art__ring"></div>
+      <div class="hero-art__stage">
+        <div class="hero-art__orbit">
+          <div class="hero-art__slot hero-art__slot--one">
+            <img src="brand/products/anti-pimple-cream.jpg" alt="">
+          </div>
+          <div class="hero-art__slot hero-art__slot--two">
+            <img src="brand/products/hair-therapy-oil.jpg" alt="">
+          </div>
+          <div class="hero-art__slot hero-art__slot--three">
+            <img src="brand/products/dream-body-spray.jpg" alt="">
+          </div>
+        </div>
+      </div>
+      <span class="hero-art__seal">JE</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust" aria-label="Why customers choose Jothi Enterprises">
+  <div class="container trust-grid">
+    <div><strong>Pure ingredients</strong><span>No artificial fillers</span></div>
+    <div><strong>Quality checked</strong><span>Batch-tested products</span></div>
+    <div><strong>Fast delivery</strong><span>Across India</span></div>
+    <div><strong>Trusted seller</strong><span>Jothi Enterprises</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section section--surface" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Browse by category</span>
+      <h2>Shop what suits you</h2>
+      <p>Thoughtfully grouped essentials from the Jothi Enterprises herbal collection.</p>
+    </div>
+    @if (loading()) {
+      <div class="grid grid--categories">
+        @for (item of [1, 2, 3, 4]; track item) { <div class="skeleton skeleton--tile"></div> }
+      </div>
+    } @else {
+      <div class="grid grid--categories">
+        @for (category of categories(); track category.slug) {
+          <a class="category-tile" routerLink="/products" [queryParams]="{ category: category.slug }">
+            <img [src]="category.imageUrl" [alt]="category.name" loading="lazy">
+            <div>
+              <h3>{{ category.name }}</h3>
+              <p>{{ category.description }}</p>
+              <span class="link">Explore →</span>
+            </div>
+          </a>
+        } @empty {
+          <p class="state-box">Categories will appear here once the catalogue is published.</p>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Featured products</span>
+      <h2>A gentle start to natural living</h2>
+      <p>Handpicked favourites from the Jothi Enterprises range.</p>
+    </div>
+
+    @if (loading()) {
+      <div class="grid grid--products">
+        @for (item of [1, 2, 3, 4]; track item) { <div class="skeleton skeleton--card"></div> }
+      </div>
+    } @else if (error()) {
+      <div class="state-box">
+        <strong>We couldn't load products right now.</strong>
+        <p>Please check your connection and try again.</p>
+        <button class="btn-primary" type="button" (click)="load()">Retry</button>
+      </div>
+    } @else {
+      <div class="grid grid--products">
+        @for (product of featured(); track product.id) {
+          <app-product-card [product]="product" />
+        } @empty {
+          <p class="state-box">No featured products yet. Please check back soon.</p>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo">
+  <div class="container promo-inner">
+    <div>
+      <span class="eyebrow">The Jothi promise</span>
+      <h2>Rooted in nature. Made for your everyday.</h2>
+      <p>
+        We work with trusted growers and small-batch processors so that what reaches you is honest,
+        traceable and full of natural goodness.
+      </p>
+      <a class="btn-ghost" routerLink="/about">Learn about us</a>
+    </div>
+    <div class="promo-badge" aria-hidden="true">
+      <span>100%</span>
+      <small>NATURAL</small>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="section section--cream">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Best sellers</span>
+      <h2>Loved by our customers</h2>
+      <p>The products people come back to again and again.</p>
+    </div>
+    @if (!loading() && !error()) {
+      <div class="grid grid--products">
+        @for (product of bestSellers(); track product.id) {
+          <app-product-card [product]="product" />
+        } @empty {
+          <p class="state-box">Best sellers will appear here.</p>
+        }
+      </div>
+    } @else {
+      <div class="grid grid--products">
+        @for (item of [1, 2, 3, 4]; track item) { <div class="skeleton skeleton--card"></div> }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">New arrivals</span>
+      <h2>Fresh from the Jothi range</h2>
+      <p>Newly added essentials, ready for your shelf.</p>
+    </div>
+    @if (!loading() && !error()) {
+      <div class="grid grid--products">
+        @for (product of newArrivals(); track product.id) {
+          <app-product-card [product]="product" />
+        } @empty {
+          <p class="state-box">New arrivals will appear here.</p>
+        }
+      </div>
+    } @else {
+      <div class="grid grid--products">
+        @for (item of [1, 2, 3, 4]; track item) { <div class="skeleton skeleton--card"></div> }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Customer stories</span>
+      <h2>Good words from good people</h2>
+    </div>
+    <div class="grid grid--testimonials">
+      <figure class="quote">
+        <blockquote>"The ashwagandha powder is clean and finely ground. You can tell it's genuinely sourced."</blockquote>
+        <figcaption>Ananya · Bengaluru</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Neem oil from Jothi Enterprises has become a staple in our home. Consistent quality every time."</blockquote>
+        <figcaption>Rahul · Pune</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Lovely tulsi tea — calming, fragrant and beautifully packed. Prompt delivery too."</blockquote>
+        <figcaption>Meera · Chennai</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT + CONTACT -->
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow">About us</span>
+      <h2>A small business with a simple belief.</h2>
+      <p>
+        Jothi Enterprises began with one idea: everyday wellness should be honest, accessible and
+        rooted in nature. We sell only what we would use ourselves — no marketplace, no middlemen,
+        just carefully chosen herbal products direct to you.
+      </p>
+      <a class="btn-primary" routerLink="/about">Read our story</a>
+    </div>
+    <div class="about-card" id="contact">
+      <h3>Talk to us</h3>
+      <p>Questions about a product, an order or delivery? We're happy to help.</p>
+      <p><strong>WhatsApp:</strong> +91 9965178108</p>
+      <p><strong>Location:</strong> India</p>
+      <a class="btn-ghost" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Contact Jothi Enterprises</a>
+    </div>
+  </div>
+</section>

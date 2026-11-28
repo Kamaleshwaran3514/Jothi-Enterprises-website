@@ -1,0 +1,166 @@
+{
+  "/brand/favicon.svg": {
+    "hash": "b3e79390f45357b090737c5398d73bca",
+    "size": 421
+  },
+  "/brand/icons/cart.svg": {
+    "hash": "18e2f27f3a16ae1de50cd18a25badd59",
+    "size": 262
+  },
+  "/brand/icons/home.svg": {
+    "hash": "30fcdb2984b64695f7f1457b788db142",
+    "size": 246
+  },
+  "/brand/icons/leaf.svg": {
+    "hash": "48528d5c1509c73fa6abc5f76440037d",
+    "size": 273
+  },
+  "/brand/icons/receipt.svg": {
+    "hash": "d73fe75257065ed590480f80032f6398",
+    "size": 227
+  },
+  "/brand/icons/user.svg": {
+    "hash": "3e9c6db0bd8ed88fd43979319d30d714",
+    "size": 231
+  },
+  "/brand/logo-mark.svg": {
+    "hash": "600b28f50cea28f502f7441d8691eb60",
+    "size": 761
+  },
+  "/brand/logo.svg": {
+    "hash": "447aea6c3aabc28e77f41b6517f81c7a",
+    "size": 1291
+  },
+  "/brand/products/aloe-red-drink.jpg": {
+    "hash": "9a5f99649c7c9e6b4a0d2f6c8fb4b20a",
+    "size": 246985
+  },
+  "/brand/products/alolime-soap.jpg": {
+    "hash": "323f913a2cdab6ee3fc3ab8f42d5ab55",
+    "size": 54460
+  },
+  "/brand/products/alopecs-hair-oil.png": {
+    "hash": "38bc2cc40acbdc29798eade4148cc271",
+    "size": 5449361
+  },
+  "/brand/products/anti-pimple-cream.jpg": {
+    "hash": "238c46876d466662b0442f9341242aad",
+    "size": 34138
+  },
+  "/brand/products/awesome-fairness-cream.png": {
+    "hash": "8c347d3ed3349dd93650854bd2791700",
+    "size": 1153035
+  },
+  "/brand/products/awesome-premium-fairness-cream.jpg": {
+    "hash": "65788a001821aa70a9a64b1090e113b0",
+    "size": 126344
+  },
+  "/brand/products/chandan-haldi-soap.jpg": {
+    "hash": "f7c8b7623e685719feb5505b26259eba",
+    "size": 104736
+  },
+  "/brand/products/charcoal-soap.jpg": {
+    "hash": "e7eef7199914fa6552d1d41fdc9c7158",
+    "size": 195358
+  },
+  "/brand/products/diabo-care-juice.png": {
+    "hash": "394fb5afcb32bff50e1358f5977e6c53",
+    "size": 2019552
+  },
+  "/brand/products/dream-body-spray.jpg": {
+    "hash": "8657d04f9a245ed13c26cf1273da4f24",
+    "size": 135517
+  },
+  "/brand/products/flabia-night-cream.jpg": {
+    "hash": "98b664c3d6544666051c68f684e09d6f",
+    "size": 138768
+  },
+  "/brand/products/flabia-sunscreen-spf60.png": {
+    "hash": "7056450d543c8d2a46d0c2f0d900fe4e",
+    "size": 2553591
+  },
+  "/brand/products/hair-therapy-oil.jpg": {
+    "hash": "2e179942a98b2a4055290dfff8f9836d",
+    "size": 143554
+  },
+  "/brand/products/melasma-cream.jpg": {
+    "hash": "fa1c2dccfd284c27b648a5d0dc4bf610",
+    "size": 36351
+  },
+  "/brand/products/neem-soap.jpg": {
+    "hash": "cf10260b2eaff1b990982a128dda83f7",
+    "size": 113385
+  },
+  "/brand/products/noni-black-hair-shampoo.png": {
+    "hash": "8805ed01fb6be9e936545e0f07453685",
+    "size": 2307601
+  },
+  "/brand/products/noorain-whitening-cream.jpg": {
+    "hash": "c031d583006535931fbabfa339c0d109",
+    "size": 56376
+  },
+  "/brand/products/oranje-soap.jpg": {
+    "hash": "8c904f268c9f2df0e747c09daf4cf925",
+    "size": 56358
+  },
+  "/brand/products/papaya-soap-aroma.png": {
+    "hash": "325e27232db350d124de2ebdf0df8f1e",
+    "size": 2041918
+  },
+  "/brand/products/papaya-soap.jpg": {
+    "hash": "c88e647c37485fe61553f3be230656b1",
+    "size": 122947
+  },
+  "/brand/products/saundarya-fairness-cream.jpg": {
+    "hash": "6f5022fe063dc5e4c74546bb129262c8",
+    "size": 58965
+  },
+  "/brand/products/sea-buckthorn-juice.png": {
+    "hash": "854b286177c7e88bc5d6e61934486f96",
+    "size": 2136690
+  },
+  "/brand/products/ubtan-face-wash.png": {
+    "hash": "fca52c7e4e269a8e37bd0f6423adbebb",
+    "size": 2171084
+  },
+  "/brand/products/wheatgrass-drinking-gel.png": {
+    "hash": "c1637b7aa588c14d43f538a0887eff9b",
+    "size": 2058001
+  },
+  "/brand/products/white-gold-butter-soap.jpg": {
+    "hash": "23c35050ff5956b4b282ad0869e77b55",
+    "size": 169639
+  },
+  "/brand/products/wild-neem-aloe-soap.jpg": {
+    "hash": "9735ccded3055d378ba084188cda1e01",
+    "size": 202056
+  },
+  "/brand/products/zainab-whitening-cream.jpg": {
+    "hash": "0899166558010ad0bcb0bfd66b64f258",
+    "size": 137658
+  },
+  "/chunk-KMBOFTAZ.js": {
+    "hash": "274cf58f13bb35c2aa4d6d21fcb9030e",
+    "size": 296453
+  },
+  "/chunk-UNZ53MIW.js": {
+    "hash": "de7c7cff5af83388ba6b22fb61c2652f",
+    "size": 75
+  },
+  "/favicon.ico": {
+    "hash": "8a35bcb7213930551d749026cce86248",
+    "size": 15086
+  },
+  "/index.html": {
+    "hash": "b4ee468416ad077afee666f12d16074d",
+    "size": 14680
+  },
+  "/main-VXLESWO4.js": {
+    "hash": "b9de3a4c74b8ea233b61f47b1fe897fb",
+    "size": 292939
+  },
+  "/styles-CQLNA47X.css": {
+    "hash": "d88d46f7f5011bc8548879185e4cb4f4",
+    "size": 4650
+  }
+}

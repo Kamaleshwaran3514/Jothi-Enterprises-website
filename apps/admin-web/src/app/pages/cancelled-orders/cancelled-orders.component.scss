@@ -1,0 +1,10 @@
+@use 'tokens' as *;
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: $space-4; margin-bottom: $space-5;
+  h1 { font-size: 1.8rem; margin: 0; } p { margin: $space-1 0 0; color: $muted; font-size: 0.88rem; }
+}
+.alert { padding: $space-3 $space-4; border-left: 3px solid $error; background: rgba($error, 0.07); color: $error; font-size: 0.85rem; margin-bottom: $space-4; }
+.table-card { overflow: hidden; }
+.table-wrap { overflow-x: auto; }
+.right { text-align: right; }
+.empty { padding: $space-6; color: $muted; text-align: center; }
+@media (max-width: 720px) { .page-head { flex-direction: column; align-items: stretch; } }

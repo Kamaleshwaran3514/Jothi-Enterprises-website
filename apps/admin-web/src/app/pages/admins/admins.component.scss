@@ -1,0 +1,42 @@
+@use 'tokens' as *;
+
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: $space-4; margin-bottom: $space-5;
+  h1 { font-size: 1.8rem; margin: 0; }
+  p { margin: $space-1 0 0; color: $muted; font-size: 0.88rem; }
+}
+
+.alert { padding: $space-3 $space-4; border-left: 3px solid $success; border-radius: $radius-sm; background: rgba($success, 0.08); color: $forest; font-size: 0.85rem; margin-bottom: $space-4;
+  &--error { border-left-color: $error; background: rgba($error, 0.07); color: $error; }
+}
+
+.panel { padding: $space-5; margin-bottom: $space-5;
+  h2 { font-size: 1.15rem; }
+  .hint { color: $muted; font-size: 0.8rem; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $space-4;
+    label { display: grid; gap: $space-2; font-size: 0.82rem; font-weight: 600; color: $forest; }
+    .check { display: flex; align-items: center; gap: $space-2; }
+    input { width: 100%; min-height: 42px; padding: $space-2 $space-3; border: 1px solid $line; border-radius: $radius-sm; background: $white; font-family: $font-body; }
+    input[type='checkbox'] { width: auto; min-height: auto; }
+  }
+  .form-actions { display: flex; gap: $space-3; margin-top: $space-5; }
+}
+.field-error { color: $error; font-size: 0.76rem; }
+
+.table-card { overflow: hidden; }
+.table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: $space-3; padding: $space-4 $space-5; border-bottom: 1px solid $line;
+  strong { display: block; color: $forest; font-size: 0.9rem; }
+  span { color: $muted; font-size: 0.78rem; }
+  .count { white-space: nowrap; }
+}
+.table-wrap { overflow-x: auto; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: $radius-pill; background: rgba($herbal, 0.14); color: $forest; font-size: 0.72rem; font-weight: 600;
+  &--super { background: rgba($gold, 0.2); color: $warning; }
+  &--off { background: rgba($error, 0.12); color: $error; }
+}
+.pager { display: flex; align-items: center; justify-content: flex-end; gap: $space-3; padding: $space-4 $space-5; border-top: 1px solid $line; }
+.empty { padding: $space-6; color: $muted; text-align: center; }
+
+@media (max-width: 720px) {
+  .page-head { flex-direction: column; align-items: stretch; }
+  .panel .form-grid { grid-template-columns: 1fr; }
+}

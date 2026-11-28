@@ -1,0 +1,14 @@
+@use 'tokens' as *;
+.back { color: $forest; font-size: 0.85rem; text-decoration: none; }
+.logo { width: 220px; margin-bottom: $space-5; }
+h1 { font-size: 1.7rem; margin-bottom: $space-2; }
+.auth-form { display: grid; gap: $space-3; margin-block: $space-5; }
+.je-input { width: 100%; min-height: 46px; padding: 0 $space-3; border: 1px solid $line; border-radius: $radius-sm; background: $white; color: $ink;
+  &::placeholder { color: $muted; } &:focus { border-color: $herbal; outline: 2px solid rgba($herbal,0.2); } }
+.je-button { display: block; width: 100%; min-height: 46px; padding: 0 $space-5; border: 0; border-radius: $radius-pill;
+  background: $forest; color: $white; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer;
+  &:disabled { opacity: 0.5; }
+  &--clear { margin-top: $space-3; background: transparent; color: $forest; border: 1px solid $forest; } }
+.resend { display: flex; align-items: center; gap: $space-3; margin-top: $space-3; }
+.success { color: $success; font-size: 0.85rem; }
+.error { color: $error; font-size: 0.85rem; }

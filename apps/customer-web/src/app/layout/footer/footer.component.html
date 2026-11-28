@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="brand/logo-light.svg" alt="Jothi Enterprises" width="210" height="48">
+      <p>Trustworthy herbal and natural products for everyday wellbeing. Owned and sold by Jothi Enterprises.</p>
+      <p class="small">Single seller · Serving India</p>
+    </div>
+
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/" fragment="products">Shop all</a></li>
+        <li><a routerLink="/about">About us</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Policies</h3>
+      <ul>
+        <li><a routerLink="/privacy">Privacy policy</a></li>
+        <li><a routerLink="/terms">Terms &amp; conditions</a></li>
+        <li><a routerLink="/shipping">Shipping policy</a></li>
+        <li><a routerLink="/returns">Return &amp; refund policy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Visit us</h3>
+      <address>
+        Jothi Enterprises<br>
+        India<br>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Chat on WhatsApp · +91 9965178108</a>
+      </address>
+      <p class="small social" aria-label="Social profiles — links added in Phase 2">
+        Instagram · Facebook · YouTube
+      </p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {{ currentYear }} Jothi Enterprises. All rights reserved.</span>
+    <span>Made with care for natural living.</span>
+  </div>
+</footer>

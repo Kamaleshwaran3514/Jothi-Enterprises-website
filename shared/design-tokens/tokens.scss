@@ -1,0 +1,138 @@
+// Jothi Enterprises — canonical design tokens.
+// Imported by both Angular apps via stylePreprocessorOptions.includePaths.
+
+@use 'sass:color';
+
+$forest: #174d35;
+$herbal: #42703d;
+$cream: #f2ebdd;
+$gold: #e8bd63;
+$white: #ffffff;
+
+$ink: #14231c;
+$muted: #5f6e65;
+$line: #dfe6df;
+$surface: #fbfaf6;
+$surface-alt: #f5f0e6;
+
+$success: #2f7d4f;
+$success-text: #23633d;
+$warning: #b26b12;
+$error: #b3261e;
+$info: #356a8c;
+
+$font-heading: 'Poppins', 'Segoe UI', sans-serif;
+$font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4rem;
+
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+$radius-pill: 999px;
+
+$shadow-sm: 0 1px 2px rgba(20, 35, 28, 0.06), 0 2px 8px rgba(20, 35, 28, 0.04);
+$shadow-md: 0 8px 24px rgba(20, 35, 28, 0.10);
+$shadow-lg: 0 18px 50px rgba(20, 35, 28, 0.14);
+
+$container: 1200px;
+$header-height: 76px;
+
+// Bootstrap-like breakpoints for a consistent responsive system across both apps.
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+
+@mixin up($breakpoint) { @media (min-width: $breakpoint) { @content; } }
+@mixin down($breakpoint) { @media (max-width: ($breakpoint - 1px)) { @content; } }
+
+/// Fluid grid: cards reflow naturally at every width instead of jumping at hard breakpoints.
+@mixin auto-grid($min: 240px, $gap: $space-5) {
+  display: grid;
+  gap: $gap;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, $min), 1fr));
+}
+
+@mixin focus-ring($color: $gold) {
+  outline: 3px solid rgba(232, 189, 99, 0.5);
+  outline-offset: 2px;
+}
+
+@mixin card {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+}
+
+@mixin button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 48px;
+  padding: 0 $space-5;
+  border: 0;
+  border-radius: $radius-pill;
+  background: $forest;
+  color: $white;
+  font-family: $font-body;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+
+  &:hover:not(:disabled) {
+    background: color.adjust($forest, $lightness: -4%);
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 46px;
+  padding: 0 $space-5;
+  border: 1px solid $forest;
+  border-radius: $radius-pill;
+  background: transparent;
+  color: $forest;
+  font-family: $font-body;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba($forest, 0.06);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin section {
+  padding: $space-8 0;
+
+  @media (max-width: 720px) {
+    padding: $space-7 0;
+  }
+}

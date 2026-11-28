@@ -1,0 +1,41 @@
+@use 'tokens' as *;
+
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: $space-4; margin-bottom: $space-5;
+  h1 { font-size: 1.8rem; margin: 0; }
+  p { margin: $space-1 0 0; color: $muted; font-size: 0.88rem; }
+}
+
+.alert { padding: $space-3 $space-4; border-left: 3px solid $error; border-radius: $radius-sm; background: rgba($error, 0.07); color: $error; font-size: 0.85rem; margin-bottom: $space-4; }
+
+.metrics { @include auto-grid(220px, $space-4); margin-bottom: $space-5;
+  .metric { padding: $space-4 $space-5;
+    span { display: block; color: $muted; font-size: 0.78rem; }
+    strong { display: block; margin: $space-1 0; color: $forest; font-family: $font-heading; font-size: 1.5rem; }
+    small { color: $muted; font-size: 0.72rem; }
+  }
+}
+
+.detail-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: $space-5; align-items: start; }
+.section { padding: $space-5;
+  h2 { font-size: 1.15rem; }
+  .hint { color: $muted; font-size: 0.8rem; }
+}
+.mix { display: grid; gap: $space-3; margin-top: $space-4;
+  &__row { display: grid; grid-template-columns: 82px 1fr 94px; align-items: center; gap: $space-3; font-size: 0.8rem; }
+  &__label { color: $ink; }
+  &__track { height: 9px; border-radius: $radius-pill; background: $surface-alt; overflow: hidden; }
+  &__bar { height: 100%; min-width: 2px; border-radius: $radius-pill; background: $herbal;
+    &--paid { background: $success; }
+    &--pending { background: $warning; }
+    &--cod { background: $info; }
+    &--cancelled { background: $error; }
+  }
+  &__value { color: $muted; text-align: right; white-space: nowrap; }
+}
+.table-wrap { overflow-x: auto; }
+code { padding: 2px 6px; border-radius: $radius-sm; background: $surface-alt; color: $muted; font-size: 0.78rem; }
+.right { text-align: right; }
+.empty { padding: $space-5; color: $muted; text-align: center; }
+
+@media (max-width: 1100px) { .detail-grid { grid-template-columns: 1fr; } }
+@include down($bp-sm) { .page-head { flex-direction: column; align-items: stretch; } }

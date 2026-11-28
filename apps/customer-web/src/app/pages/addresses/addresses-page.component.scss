@@ -1,0 +1,53 @@
+@use 'tokens' as *;
+
+h1 { font-size: 2rem; }
+.intro { color: $muted; margin-bottom: $space-6; }
+
+.address-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: $space-5;
+  align-items: start;
+
+  @media (max-width: 950px) { grid-template-columns: 1fr; }
+}
+
+.address {
+  padding: $space-4;
+  margin-bottom: $space-3;
+
+  &__head { display: flex; align-items: center; gap: $space-3; margin-bottom: $space-3; }
+  p { color: $muted; font-size: 0.88rem; margin-bottom: $space-2; }
+  &__actions {
+    display: flex; gap: $space-4; margin-top: $space-3;
+    button { border: 0; background: none; color: $herbal; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+  }
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: $radius-pill;
+  background: rgba($herbal, 0.14);
+  color: $forest;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.form-panel {
+  padding: $space-5;
+  position: sticky;
+  top: calc($header-height + $space-4);
+  h2 { font-size: 1.2rem; }
+  .btn-primary { width: 100%; }
+  .checkbox { display: flex; gap: $space-2; align-items: center; font-size: 0.85rem; margin-bottom: $space-4; }
+  .cancel {
+    display: block; width: 100%; margin-top: $space-3; border: 0; background: none;
+    color: $muted; text-decoration: underline; cursor: pointer;
+  }
+}
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: $space-3;
+  @media (max-width: 620px) { grid-template-columns: 1fr; }
+}
+app-autocomplete { display: block; min-width: 0; }

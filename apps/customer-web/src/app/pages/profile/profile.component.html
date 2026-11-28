@@ -1,0 +1,75 @@
+<section class="section">
+  @if (toast()) { <div class="profile-toast" role="status">✓ Changes saved successfully</div> }
+  <div class="container profile">
+    <span class="eyebrow">Jothi Enterprises</span>
+    <h1>My profile</h1>
+    <p class="intro">These details are saved on the server and restored every time you sign in.</p>
+
+    @if (loading()) {
+      <div class="state-box">Loading your profile…</div>
+    } @else {
+      <form class="card panel" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <h2>Personal details</h2>
+        @if (success()) { <div class="form-success" role="status">Profile saved.</div> }
+        @if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+
+        <div class="avatar-editor">
+          <div class="avatar-preview">
+            @if (avatarUrl()) { <img [src]="avatarUrl()!" alt="Your profile photo"> }
+            @else { <span>{{ (auth.user()?.fullName || 'J')[0] }}</span> }
+          </div>
+          <div>
+            <span class="avatar-label">Profile photo</span>
+            <label class="avatar-upload" for="profile-avatar">Choose photo</label>
+            <input id="profile-avatar" class="avatar-file" type="file" accept="image/jpeg,image/png" (change)="onAvatarSelected($event)">
+            <p class="hint">Your photo is resized and saved with your profile.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="profile-name">Full name</label>
+          <input id="profile-name" type="text" formControlName="fullName">
+        </div>
+        <div class="field">
+          <label for="profile-email">Email address</label>
+          <input id="profile-email" type="email" [value]="auth.user()?.email || ''" disabled>
+        </div>
+        <div class="field">
+          <label for="profile-mobile">Mobile number</label>
+          <input id="profile-mobile" type="tel" formControlName="phone" placeholder="10-digit number">
+          @if (form.controls.phone.invalid && form.controls.phone.touched) {
+            <span class="field-error">Enter a valid 10-digit number.</span>
+          }
+        </div>
+
+        <h2>Address</h2>
+        <div class="field">
+          <label for="profile-line1">Address line</label>
+          <input id="profile-line1" type="text" formControlName="line1" placeholder="Street and number">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="profile-city">City</label>
+            <input id="profile-city" type="text" formControlName="city">
+          </div>
+          <div class="field">
+            <label for="profile-state">State</label>
+            <input id="profile-state" type="text" formControlName="state">
+          </div>
+        </div>
+        <div class="field">
+          <label for="profile-pin">PIN code</label>
+          <input id="profile-pin" type="text" inputmode="numeric" formControlName="postalCode" placeholder="6-digit PIN">
+          @if (form.controls.postalCode.invalid && form.controls.postalCode.touched) {
+            <span class="field-error">Enter a valid 6-digit PIN code.</span>
+          }
+        </div>
+
+        <button class="btn-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : 'Save changes' }}
+        </button>
+        <p class="hint">Authentication is passwordless. There is no password to change.</p>
+      </form>
+    }
+  </div>
+</section>

@@ -1,0 +1,130 @@
+spring:
+  application:
+    name: jothi-enterprises
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jothi_enterprises?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    username: ${DB_USERNAME:jothi}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema. Validation can be enabled explicitly after verifying
+      # dialect/type parity against your MySQL 8 instance (DDL_AUTO=validate).
+      ddl-auto: ${DDL_AUTO:none}
+    properties:
+      hibernate:
+        dialect: ${HIBERNATE_DIALECT:org.hibernate.dialect.MySQLDialect}
+        jdbc:
+          time_zone: Asia/Kolkata
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  jackson:
+    default-property-inclusion: non_null
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+otp:
+  email:
+    enabled: ${OTP_EMAIL_ENABLED:false}
+    from: ${OTP_EMAIL_FROM:no-reply@jothienterprises.example}
+
+sms:
+  provider: ${SMS_PROVIDER:dev}
+  country-code: ${SMS_COUNTRY_CODE:91}
+  msg91-auth-key: ${MSG91_AUTH_KEY:}
+  msg91-template-id: ${MSG91_TEMPLATE_ID:}
+  msg91-sender-id: ${MSG91_SENDER_ID:}
+  dev-otp-file: ${DEV_OTP_FILE:target/dev-sms-otps.log}
+
+auth:
+  otp-expiry-seconds: ${AUTH_OTP_EXPIRY_SECONDS:300}
+  max-otp-attempts: ${AUTH_MAX_OTP_ATTEMPTS:5}
+  resend-cooldown-seconds: ${AUTH_RESEND_COOLDOWN_SECONDS:60}
+  refresh-token-days: ${AUTH_REFRESH_TOKEN_DAYS:7}
+  rate-limit-per-window: ${AUTH_RATE_LIMIT_PER_WINDOW:5}
+  rate-limit-window-seconds: ${AUTH_RATE_LIMIT_WINDOW_SECONDS:300}
+
+razorpay:
+  enabled: ${RAZORPAY_ENABLED:false}
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  currency: INR
+
+app:
+  admin:
+    # Operator-controlled allowlist: only this verified Firebase/Google email may sign in to admin.
+    google-email: ${JOTHI_ADMIN_GOOGLE_EMAIL:}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200,http://localhost:4201,http://localhost:4202,http://localhost,https://localhost}
+  public-app-url: ${PUBLIC_APP_URL:http://localhost:4200}
+  # Firebase is opt-in. Web config is public; the service account stays server-side only.
+  firebase:
+    enabled: ${FIREBASE_ENABLED:false}
+    api-key: ${FIREBASE_API_KEY:}
+    auth-domain: ${FIREBASE_AUTH_DOMAIN:}
+    project-id: ${FIREBASE_PROJECT_ID:}
+    app-id: ${FIREBASE_APP_ID:}
+    storage-bucket: ${FIREBASE_STORAGE_BUCKET:}
+    messaging-sender-id: ${FIREBASE_MESSAGING_SENDER_ID:}
+    # Web OAuth client ID, used by Google Identity Services for embedded-browser-safe sign-in.
+    google-client-id: ${FIREBASE_GOOGLE_CLIENT_ID:}
+    service-account-json: ${FIREBASE_SERVICE_ACCOUNT_JSON:}
+    service-account-file: ${FIREBASE_SERVICE_ACCOUNT_FILE:}
+  checkout:
+    free-delivery-threshold: ${FREE_DELIVERY_THRESHOLD:499}
+    delivery-charge: ${DELIVERY_CHARGE:49}
+    tax-rate: ${TAX_RATE:0.18}
+
+# Printed on PDF invoices. Set real business details in the environment.
+invoice:
+  seller:
+    name: ${INVOICE_SELLER_NAME:Jothi Enterprises}
+    # Separate address lines with | (the shell cannot carry literal newlines).
+    address: ${INVOICE_SELLER_ADDRESS:Jothi Enterprises|India}
+    phone: ${INVOICE_SELLER_PHONE:}
+    email: ${INVOICE_SELLER_EMAIL:hello@jothienterprises.example}
+    gstin: ${INVOICE_SELLER_GSTIN:}
+  terms: ${INVOICE_TERMS:Full payment is due upon receipt of this invoice. Late payments may incur additional charges or interest as per the applicable laws.}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    com.jothienterprises: INFO

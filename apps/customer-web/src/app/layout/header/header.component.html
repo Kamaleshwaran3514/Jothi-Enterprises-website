@@ -1,0 +1,80 @@
+<div class="announcement">
+  <div class="container">
+    <span>Handpicked herbal goodness — delivered across India</span>
+    <span class="announcement__note">Single seller · Jothi Enterprises</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Jothi Enterprises home">
+      <img src="brand/logo.svg" alt="Jothi Enterprises" width="190" height="44">
+    </a>
+
+    <nav class="nav" [class.nav--open]="menuOpen()" aria-label="Main navigation">
+      <a routerLink="/" fragment="top" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">Shop</a>
+      <a routerLink="/orders" routerLinkActive="active" (click)="closeMenu()">Orders</a>
+      <a routerLink="/" fragment="categories" (click)="closeMenu()">Categories</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <div class="search-wrap">
+        <div class="search-box">
+          <input #searchBox type="search" placeholder="Search products" aria-label="Search products"
+                 (input)="onSearchInput(searchBox.value)"
+                 (keydown.escape)="hideSuggestions()"
+                 (keydown.enter)="search(searchBox.value); searchBox.value = ''">
+        </div>
+        @if (suggestionsVisible()) {
+          <ul class="suggestions" aria-label="Product suggestions">
+            @for (product of suggestions(); track product.id) {
+              <li>
+                <button type="button" (click)="selectSuggestion(product); searchBox.value = ''">
+                  <img [src]="product.imageUrl || '/brand/logo-mark.svg'" alt="">
+                  <span>{{ product.name }}</span>
+                  <strong>₹{{ product.price }}</strong>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      <a class="icon-button" routerLink="/wishlist" title="Wishlist" aria-label="Wishlist">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
+        </svg>
+        @if (shopping.wishlistCount() > 0) { <span class="badge">{{ shopping.wishlistCount() }}</span> }
+      </a>
+      <a class="icon-button" routerLink="/cart" title="Cart" aria-label="Cart">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.4"/>
+          <circle cx="18" cy="20" r="1.4"/>
+          <path d="M2 3h2.2l2.3 12.2a1.6 1.6 0 0 0 1.6 1.3h9.7a1.6 1.6 0 0 0 1.6-1.3L21 7H5.4"/>
+        </svg>
+        @if (shopping.cartCount() > 0) { <span class="badge">{{ shopping.cartCount() }}</span> }
+      </a>
+
+      @if (auth.isLoggedIn()) {
+        <div class="account">
+          <a class="account__avatar" routerLink="/profile" (click)="closeMenu()" aria-label="My profile">
+            @if (auth.user()?.avatarUrl) { <img [src]="auth.user()?.avatarUrl" alt=""> }
+            @else { <span>{{ (auth.user()?.fullName || 'J')[0] }}</span> }
+          </a>
+          <a class="account__name" routerLink="/profile" (click)="closeMenu()">{{ auth.user()?.fullName || auth.user()?.email }}</a>
+          <button class="text-button" type="button" (click)="logout()">Sign out</button>
+        </div>
+      } @else {
+        <a class="btn-primary button-small" routerLink="/login" (click)="closeMenu()">Sign in</a>
+      }
+
+      <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

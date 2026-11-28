@@ -1,0 +1,99 @@
+@use 'tokens' as *;
+
+.catalogue h1 { font-size: 2.2rem; }
+.intro { color: $muted; margin-bottom: $space-6; }
+
+.catalogue-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: $space-6;
+  align-items: start;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.filters {
+  padding: $space-5;
+  position: sticky;
+  top: calc($header-height + $space-4);
+
+  h2 { font-size: 1.1rem; }
+
+  &-head { display: flex; align-items: center; justify-content: space-between; gap: $space-3;
+    h2 { margin: 0; }
+  }
+  &-toggle { display: none; }
+
+  select, input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 $space-3;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    background: $white;
+  }
+
+  .btn-primary { width: 100%; margin-top: $space-2; }
+}
+
+/* Mobile: the filter panel must scroll with the page, never cover products. */
+@media (max-width: 900px) {
+  .filters { position: static; }
+  .filters-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 0 $space-4; border: 1px solid $forest;
+    border-radius: $radius-pill; background: transparent; color: $forest;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .filters form { display: none; }
+  .filters--open form { display: block; margin-top: $space-4; }
+}
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: $space-3; }
+
+.clear-button {
+  display: block;
+  width: 100%;
+  margin-top: $space-3;
+  border: 0;
+  background: none;
+  color: $herbal;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.result-count { color: $muted; font-size: 0.9rem; margin-bottom: $space-4; }
+
+.grid { @include auto-grid(260px); }
+
+.skeleton {
+  height: 420px;
+  border-radius: $radius-md;
+  background: linear-gradient(90deg, #eeece6 25%, #f8f6f1 50%, #eeece6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: $space-2;
+  margin-top: $space-6;
+
+  button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 $space-3;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    background: $white;
+    color: $forest;
+    cursor: pointer;
+
+    &.active { background: $forest; color: $white; border-color: $forest; }
+    &:disabled { opacity: 0.45; cursor: not-allowed; }
+  }
+}

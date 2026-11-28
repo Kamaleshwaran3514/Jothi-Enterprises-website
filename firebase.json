@@ -1,0 +1,54 @@
+{
+  "hosting": [
+    {
+      "site": "jothi-enterprises-7f60d",
+      "public": "apps/customer-web/dist/customer-web/browser",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        {
+          "source": "/api/**",
+          "httpsEndpoint": { "service": "jothi-api", "region": "us-central1" }
+        },
+        { "source": "**", "destination": "/index.html" }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css|svg|png|jpg|webp|woff2)",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        }
+      ]
+    },
+    {
+      "target": "customer",
+      "public": "apps/customer-web/dist/customer-web/browser",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        { "source": "**", "destination": "/index.html" }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css|svg|png|jpg|webp|woff2)",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        }
+      ]
+    },
+    {
+      "site": "jothi-admin-7f60d",
+      "public": "apps/admin-web/dist/admin-web/browser",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        {
+          "source": "/api/**",
+          "httpsEndpoint": { "service": "jothi-api", "region": "us-central1" }
+        },
+        { "source": "**", "destination": "/index.html" }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css|svg|png|jpg|webp|woff2)",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        }
+      ]
+    }
+  ]
+}

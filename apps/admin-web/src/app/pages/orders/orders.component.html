@@ -1,0 +1,97 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Fulfilment</span>
+    <h1>Orders</h1>
+    <p>Track payments, fulfilment and refunds.</p>
+  </div>
+  <div class="row-actions">
+    <select class="filter-select" aria-label="Filter orders by status" (change)="onFilter($any($event.target).value)">
+      @for (option of filters; track option.value) {
+        <option [value]="option.value" [selected]="option.value === statusFilter()">{{ option.label }}</option>
+      }
+    </select>
+    <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+  </div>
+</div>
+
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+
+<div class="summary">
+  <article class="card summary__item">
+    <span>On this page</span>
+    <strong>{{ orders().length }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>Awaiting payment</span>
+    <strong>{{ awaitingPayment() }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>To fulfil</span>
+    <strong>{{ toShip() }}</strong>
+  </article>
+</div>
+
+@if (loading()) {
+  <div class="card empty">Loading orders…</div>
+} @else {
+  @for (order of orders(); track order.orderNumber) {
+    <article class="card order">
+      <div class="order__head">
+        <div class="order__identity">
+          <strong>{{ order.orderNumber }}</strong>
+          <span>{{ order.createdAt | date: 'medium' }} · {{ order.items.length }} item(s)</span>
+        </div>
+        <div class="badges">
+          <span class="pill">{{ order.status }}</span>
+          <span class="pill" [class.pill--paid]="order.paymentStatus === 'CAPTURED'">{{ order.paymentStatus }}</span>
+          <strong class="order__total">₹{{ order.total }}</strong>
+        </div>
+      </div>
+
+      <div class="items">
+        @for (item of order.items; track item.sku) {
+          <span class="item-chip">{{ item.productName }} × {{ item.quantity }} — ₹{{ item.lineTotal }}</span>
+        }
+      </div>
+
+      <div class="controls">
+        <label>
+          Status
+          <select (change)="changeStatus(order, $any($event.target).value)">
+            @for (status of statuses; track status) { <option [value]="status" [selected]="status === order.status">{{ status }}</option> }
+          </select>
+        </label>
+        <label>
+          Carrier
+          <input #carrierInput type="text" [value]="carrierFor(order.orderNumber)" (input)="setCarrier(order.orderNumber, carrierInput.value)">
+        </label>
+        <label>
+          Tracking
+          <input #trackingInput type="text" [value]="trackingFor(order.orderNumber)" (input)="setTracking(order.orderNumber, trackingInput.value)" placeholder="Tracking number">
+        </label>
+        <button class="btn-primary small" type="button" (click)="ship(order, carrierInput, trackingInput)">Add shipment</button>
+      </div>
+
+      @if (order.shipment; as shipment) {
+        <p class="ship-info">Shipment: {{ shipment.carrier }} · {{ shipment.trackingNumber }} · {{ shipment.status }}</p>
+      }
+
+      @for (refundItem of order.refunds; track refundItem.id) {
+        <div class="refund">
+          <span>Refund #{{ refundItem.id }} · ₹{{ refundItem.amount }} · {{ refundItem.status }}</span>
+          @if (refundItem.status === 'REQUESTED') {
+            <button class="btn-primary small" type="button" (click)="refund(refundItem.id, true)">Approve &amp; refund</button>
+            <button class="btn-ghost small" type="button" (click)="refund(refundItem.id, false)">Reject</button>
+          }
+        </div>
+      }
+    </article>
+  } @empty {
+    <div class="card empty">No orders yet.</div>
+  }
+  <div class="pager">
+    <button class="btn-ghost" type="button" [disabled]="page() === 0" (click)="nextPage(-1)">Previous</button>
+    <span>Page {{ page() + 1 }} / {{ totalPages() || 1 }}</span>
+    <button class="btn-ghost" type="button" [disabled]="page() + 1 >= totalPages()" (click)="nextPage(1)">Next</button>
+  </div>
+}

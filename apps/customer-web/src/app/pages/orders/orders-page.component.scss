@@ -1,0 +1,42 @@
+@use 'tokens' as *;
+
+h1 { font-size: 2rem; }
+.orders { display: grid; gap: $space-3; }
+
+.order {
+  display: grid;
+  grid-template-columns: 1fr auto auto 20px;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-4;
+
+  &:hover { box-shadow: $shadow-md; }
+  div { display: grid; gap: 2px; }
+  div span { color: $muted; font-size: 0.82rem; }
+  .total { color: $forest; font-family: $font-heading; }
+  .arrow { color: $herbal; font-size: 1.2rem; }
+
+  @media (max-width: 620px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    .arrow { display: none; }
+    .pill { white-space: nowrap; }
+  }
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  background: $cream;
+  color: $muted;
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  &--paid { background: rgba($success, 0.14); color: $success; }
+}
+
+.pagination { display: flex; justify-content: center; gap: $space-2; margin-top: $space-6; }
+.pagination button {
+  min-width: 38px; min-height: 38px; border: 1px solid $line; border-radius: $radius-sm;
+  background: $white; color: $forest; cursor: pointer;
+  &.active { background: $forest; color: $white; }
+}

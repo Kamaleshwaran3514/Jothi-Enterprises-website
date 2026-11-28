@@ -1,0 +1,155 @@
+@use 'tokens' as *;
+
+.breadcrumb {
+  display: flex;
+  gap: $space-2;
+  color: $muted;
+  font-size: 0.85rem;
+  margin-bottom: $space-6;
+
+  a { color: $herbal; }
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-7;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.gallery {
+  &__main {
+    @include card;
+    overflow: hidden;
+    background: $cream;
+    aspect-ratio: 1 / 1;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  &__thumbs {
+    display: flex;
+    gap: $space-3;
+    margin-top: $space-3;
+
+    button {
+      width: 74px;
+      height: 74px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: $radius-sm;
+      overflow: hidden;
+      background: $cream;
+      cursor: pointer;
+
+      &.active { border-color: $gold; }
+    }
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+}
+
+.info {
+  h1 { font-size: 2rem; margin-bottom: $space-3; }
+
+  .rating { color: $gold; font-weight: 600; margin-bottom: $space-4; .muted { color: $muted; font-weight: 400; } }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-bottom: $space-4;
+
+    strong { font-family: $font-heading; font-size: 2rem; color: $forest; }
+    del { color: $muted; }
+    .save { color: $success; font-size: 0.85rem; font-weight: 600; }
+  }
+
+  .short { color: $muted; font-size: 1.05rem; }
+
+  .stock {
+    color: $success;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: $space-4;
+
+    &--out { color: $error; }
+  }
+
+  .buy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: $space-3; }
+  .add-to-cart { min-width: 240px; }
+
+  .wishlist-button {
+    min-height: 48px;
+    padding: 0 $space-4;
+    border: 1px solid $forest;
+    border-radius: $radius-pill;
+    background: transparent;
+    color: $forest;
+    font-weight: 600;
+    cursor: pointer;
+
+    &.saved { color: $error; border-color: $error; }
+  }
+
+  .notice { color: $success; font-size: 0.85rem; margin-top: $space-2; }
+
+  .facts {
+    margin-top: $space-6;
+    padding: $space-5;
+
+    h2 { font-size: 1.1rem; }
+    dl { margin: 0; display: grid; gap: $space-2; }
+    dl div { display: grid; grid-template-columns: 90px 1fr; gap: $space-3; font-size: 0.88rem; }
+    dt { color: $muted; }
+    dd { margin: 0; color: $ink; }
+  }
+
+  .description {
+    margin-top: $space-6;
+    h2 { font-size: 1.1rem; }
+    p { color: $muted; }
+  }
+
+  .reviews-note {
+    margin-top: $space-5;
+    padding: $space-3 $space-4;
+    background: $cream;
+    color: $muted;
+    font-size: 0.82rem;
+    border-left: 3px solid $gold;
+  }
+}
+
+@media (max-width: 600px) {
+  .info .buy-actions { display: grid; }
+  .info .add-to-cart { min-width: 0; width: 100%; }
+  .info .wishlist-button { width: 100%; }
+  .info h1 { font-size: 1.7rem; }
+  .info .price strong { font-size: 1.7rem; }
+}
+@media (max-width: 520px) {
+  .info .facts dl div { grid-template-columns: 1fr; gap: 2px; }
+  .gallery__thumbs button { width: 60px; height: 60px; }
+  .breadcrumb { flex-wrap: wrap; }
+}
+
+.review-box { margin-top: $space-6; padding: $space-5; border: 1px solid $line; border-radius: $radius-md; background: $white;
+  h2 { font-size: 1.1rem; }
+  .stars { display: flex; gap: $space-1; margin-bottom: $space-4; }
+  .star { border: 0; background: none; color: $line; font-size: 1.8rem; cursor: pointer; line-height: 1; }
+  .star--active { color: $gold; }
+  input, textarea { width: 100%; min-height: 42px; margin-bottom: $space-3; padding: $space-2 $space-3; border: 1px solid $line; border-radius: $radius-sm; font-family: $font-body; }
+  textarea { resize: vertical; }
+}
+.skeleton-detail {
+  min-height: 520px;
+  border-radius: $radius-md;
+  background: linear-gradient(90deg, #eeece6 25%, #f8f6f1 50%, #eeece6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }

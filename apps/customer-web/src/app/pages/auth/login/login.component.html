@@ -1,0 +1,59 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <img src="brand/logo.svg" alt="Jothi Enterprises" width="170" height="38">
+    <h1>{{ stage() === 'mobile' ? 'Welcome back' : 'Verify your number' }}</h1>
+
+    @if (stage() === 'mobile') {
+      <p>Sign in with your registered mobile number or email. We'll send a one-time password.</p>
+
+      <div class="channel-switch" role="group" aria-label="Login method">
+        <button type="button" [class.active]="channel() === 'mobile'" (click)="selectChannel('mobile')">Mobile</button>
+        <button type="button" [class.active]="channel() === 'email'" (click)="selectChannel('email')">Email</button>
+      </div>
+
+      @if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+      <form [formGroup]="form" (ngSubmit)="sendOtp()" novalidate>
+        @if (channel() === 'mobile') {
+          <div class="field">
+            <label for="login-mobile">Mobile number</label>
+            <input id="login-mobile" type="tel" formControlName="mobile" inputmode="numeric"
+                   placeholder="10-digit mobile number" autocomplete="tel">
+            @if (form.controls.mobile.invalid && form.controls.mobile.touched) {
+              <span class="field-error">Enter a valid 10-digit Indian mobile number.</span>
+            }
+          </div>
+        } @else {
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input id="login-email" type="email" formControlName="email" autocomplete="email"
+                   placeholder="you@example.com">
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+              <span class="field-error">Enter a valid email address.</span>
+            }
+          </div>
+        }
+        <button class="btn-primary" type="submit" [disabled]="busy()">
+          {{ busy() ? 'Sending OTP…' : 'Send OTP' }}
+        </button>
+      </form>
+      <p class="auth-footer">New to Jothi Enterprises? <a routerLink="/register">Create an account</a></p>
+      <p class="auth-footer"><a routerLink="/free-login">Sign in free with an authenticator app or email link</a></p>
+      <p class="auth-footer"><a routerLink="/firebase-login">Sign in with Google or Firebase phone code</a></p>
+    } @else {
+      <p>Enter the 6-digit OTP sent to <strong>{{ destination() }}</strong>.</p>
+      @if (notice()) { <div class="form-success" role="status">{{ notice() }}</div> }
+      @if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+
+      <app-otp-input [value]="otp()" (valueChange)="otp.set($event)"></app-otp-input>
+
+      <button class="btn-primary" type="button" [disabled]="busy() || otp().length !== 6" (click)="verify()">
+        {{ busy() ? 'Verifying…' : 'Verify & sign in' }}
+      </button>
+      <div class="resend">
+        <button class="text-button" type="button" [disabled]="countdown() > 0 || busy()" (click)="resend()">Resend OTP</button>
+        @if (countdown() > 0) { <span class="muted">Available in {{ countdown() }}s</span> }
+      </div>
+      <button class="text-button" type="button" (click)="selectChannel(channel())">Use a different {{ channel() === 'email' ? 'email' : 'number' }}</button>
+    }
+  </div>
+</section>

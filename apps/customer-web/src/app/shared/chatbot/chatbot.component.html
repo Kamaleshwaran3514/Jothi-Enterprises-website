@@ -1,0 +1,40 @@
+<button class="chat-fab" type="button" (click)="toggle()" [attr.aria-expanded]="open()" aria-label="Open chat assistant">
+  @if (open()) { ✕ } @else { 💬 }
+</button>
+
+@if (open()) {
+  <section class="chat-panel" aria-label="Jothi Enterprises chat assistant">
+    <header class="chat-head">
+      <div><strong>Jothi Enterprises</strong><span>Online · replies instantly</span></div>
+      <button class="chat-close" type="button" (click)="toggle()" aria-label="Close chat">✕</button>
+    </header>
+
+    <div class="chat-messages" role="log" aria-live="polite">
+      @for (message of messages(); track $index) {
+        <div class="chat-bubble" [class.chat-bubble--user]="message.role === 'user'">
+          <p>{{ message.text }}</p>
+          @if (message.link; as target) {
+            @if (target.url.startsWith('http')) {
+              <a class="chat-link" [href]="target.url" target="_blank" rel="noopener noreferrer">{{ target.label }}</a>
+            } @else {
+              <a class="chat-link" [routerLink]="target.url" (click)="toggle()">{{ target.label }}</a>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    <div class="chat-quick">
+      @for (quick of quickReplies; track quick) {
+        <button type="button" (click)="send(quick)">{{ quick }}</button>
+      }
+    </div>
+
+    <div class="chat-form">
+      <input #chatInput name="message" type="text" [ngModel]="draft()" (ngModelChange)="draft.set($event)"
+             (keydown.enter)="$event.preventDefault(); sendInput(chatInput)"
+             placeholder="Type your question…" aria-label="Your message">
+      <button type="button" (click)="sendInput(chatInput)" aria-label="Send message">➤</button>
+    </div>
+  </section>
+}

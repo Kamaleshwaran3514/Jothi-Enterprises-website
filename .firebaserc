@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "jothi-enterprises-a4bdd"
+  },
+  "targets": {
+    "jothi-enterprises-a4bdd": {
+      "hosting": {
+        "customer": ["jothi-enterprises-a4bdd"]
+      }
+    },
+    "jothi-enterprises-7f60d": {
+      "hosting": {
+        "customer": ["jothi-enterprises-7f60d"],
+        "admin": ["jothi-admin-7f60d"]
+      }
+    }
+  }
+}

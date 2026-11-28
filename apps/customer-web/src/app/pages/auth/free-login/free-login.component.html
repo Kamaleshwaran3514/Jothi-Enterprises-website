@@ -1,0 +1,66 @@
+<section class="auth-page">
+  <div class="auth-card auth-card--wide">
+    <img src="brand/logo.svg" alt="Jothi Enterprises" width="170" height="38">
+    <h1>Sign in without SMS</h1>
+    <p>No messaging provider needed. Use an authenticator app or a one-time email link.</p>
+
+    <div class="tabs" role="group" aria-label="Free login method">
+      <button type="button" [class.active]="mode() === 'enroll'" (click)="setMode('enroll')">Create account</button>
+      <button type="button" [class.active]="mode() === 'totp-login'" (click)="setMode('totp-login')">Authenticator</button>
+      <button type="button" [class.active]="mode() === 'magic'" (click)="setMode('magic')">Email link</button>
+    </div>
+
+    @if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+    @if (success()) { <div class="form-success" role="status">{{ success() }}</div> }
+
+    @if (mode() === 'enroll') {
+      @if (!enrollment()) {
+        <form [formGroup]="enrollForm" (ngSubmit)="startEnrollment()" novalidate>
+          <div class="field">
+            <label for="free-name">Full name</label>
+            <input id="free-name" type="text" formControlName="fullName">
+          </div>
+          <div class="field">
+            <label for="free-email">Email address</label>
+            <input id="free-email" type="email" formControlName="email">
+          </div>
+          <div class="field">
+            <label for="free-mobile">Mobile (optional)</label>
+            <input id="free-mobile" type="tel" formControlName="mobile" placeholder="10-digit number">
+          </div>
+          <button class="btn-primary" type="submit" [disabled]="busy()">Show authenticator secret</button>
+        </form>
+      } @else {
+        <h2>Add this to your authenticator</h2>
+        <p class="secret">{{ enrollment()!.secret }}</p>
+        <p class="muted small">Or paste this setup URI into Google Authenticator / Authy:</p>
+        <p class="uri">{{ enrollment()!.otpauthUri }}</p>
+        <app-otp-input [value]="code()" (valueChange)="code.set($event)"></app-otp-input>
+        <button class="btn-primary" type="button" [disabled]="busy() || code().length !== 6" (click)="confirmEnrollment()">
+          Verify &amp; activate account
+        </button>
+      }
+    } @else if (mode() === 'totp-login') {
+      <form [formGroup]="loginForm" novalidate>
+        <div class="field">
+          <label for="totp-email">Email address</label>
+          <input id="totp-email" type="email" formControlName="email">
+        </div>
+      </form>
+      <app-otp-input [value]="code()" (valueChange)="code.set($event)"></app-otp-input>
+      <button class="btn-primary" type="button" [disabled]="busy() || code().length !== 6" (click)="totpLogin()">
+        Sign in with authenticator
+      </button>
+    } @else {
+      <form [formGroup]="magicForm" (ngSubmit)="sendMagicLink()" novalidate>
+        <div class="field">
+          <label for="magic-email">Email address</label>
+          <input id="magic-email" type="email" formControlName="email">
+        </div>
+        <button class="btn-primary" type="submit" [disabled]="busy()">Email me a sign-in link</button>
+      </form>
+    }
+
+    <p class="auth-footer">Prefer SMS OTP? <a routerLink="/login">Use mobile OTP</a></p>
+  </div>
+</section>

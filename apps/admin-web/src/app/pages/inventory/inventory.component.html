@@ -1,0 +1,98 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Catalogue</span>
+    <h1>Inventory</h1>
+    <p>Stock levels across every product variant.</p>
+  </div>
+  <div class="row-actions">
+    <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+    <button class="btn-primary" type="button" (click)="showAdjust.set(!showAdjust())">
+      {{ showAdjust() ? 'Close adjustment' : '+ Adjust stock' }}
+    </button>
+  </div>
+</div>
+
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+<div class="summary">
+  <article class="card summary__item">
+    <span>Variants tracked</span>
+    <strong>{{ items().length }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>Units available</span>
+    <strong>{{ totalAvailable() }}</strong>
+  </article>
+  <article class="card summary__item" [class.summary__item--warn]="lowStockCount() > 0">
+    <span>Low stock items</span>
+    <strong>{{ lowStockCount() }}</strong>
+  </article>
+</div>
+
+@if (showAdjust()) {
+  <section class="card panel">
+    <h2>Adjust stock</h2>
+    <p class="hint">Use a negative number to remove stock. Every adjustment is recorded against the variant.</p>
+    <div class="form-grid">
+      <label>Variant ID<input #variant type="number" placeholder="e.g. 3"></label>
+      <label>Change (+/-)<input #delta type="number" placeholder="e.g. -5"></label>
+      <label class="wide">Note<input #notes type="text" value="Admin adjustment"></label>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" type="button" (click)="adjust(+variant.value, +delta.value, notes.value)">Apply adjustment</button>
+      <button class="btn-ghost" type="button" (click)="showAdjust.set(false)">Cancel</button>
+    </div>
+  </section>
+}
+
+<section class="card table-card">
+  <div class="table-toolbar">
+    <label class="search">
+      <span class="sr-only">Search inventory</span>
+      <input #searchBox type="search" placeholder="Search product, variant or SKU" (input)="search.set(searchBox.value)">
+    </label>
+    <label class="filter">
+      <input #lowOnly type="checkbox" [checked]="lowStockOnly()" (change)="lowStockOnly.set(lowOnly.checked)">
+      Low stock only
+    </label>
+    <span class="count">{{ filtered().length }} of {{ items().length }}</span>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">Loading inventory…</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th><th>SKU</th><th class="right">Available</th>
+            <th class="right">Reserved</th><th class="right">On hand</th><th>Stock health</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of filtered(); track row.variantId) {
+            <tr [class.low]="row.lowStock">
+              <td><strong>{{ row.productName }}</strong><br><small>{{ row.variantName }}</small></td>
+              <td><code>{{ row.sku }}</code></td>
+              <td class="right">{{ row.available }}</td>
+              <td class="right">{{ row.reserved }}</td>
+              <td class="right">{{ row.onHand }}</td>
+              <td>
+                @if (row.lowStock) {
+                  <span class="badge badge--warn">Low · threshold {{ row.lowStockThreshold }}</span>
+                } @else {
+                  <span class="badge badge--ok">Healthy</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="empty">
+              {{ search() || lowStockOnly() ? 'No variants match these filters.' : 'No inventory records yet.' }}
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

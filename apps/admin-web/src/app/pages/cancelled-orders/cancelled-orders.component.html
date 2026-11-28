@@ -1,0 +1,31 @@
+<div class="page-head">
+  <div><span class="eyebrow">Fulfilment</span><h1>Cancelled orders</h1><p>Reasons customers gave when cancelling.</p></div>
+  <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+</div>
+
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+<section class="card table-card">
+  @if (loading()) {
+    <div class="empty">Loading cancellations…</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Order</th><th>Date</th><th class="right">Total</th><th>Payment</th><th>Reason</th></tr></thead>
+        <tbody>
+          @for (order of orders(); track order.orderNumber) {
+            <tr>
+              <td><strong>{{ order.orderNumber }}</strong></td>
+              <td>{{ order.createdAt | date: 'medium' }}</td>
+              <td class="right">₹{{ order.total }}</td>
+              <td>{{ order.paymentStatus }}</td>
+              <td>{{ order.reason || 'No reason given' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="empty">No cancelled orders yet.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

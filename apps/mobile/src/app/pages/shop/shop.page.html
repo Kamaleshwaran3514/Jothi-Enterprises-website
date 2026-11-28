@@ -1,0 +1,47 @@
+<div class="page">
+  <div class="appbar"><h1>Shop</h1></div>
+
+  <input class="input" type="search" [value]="search()" placeholder="Search herbal products"
+         (input)="onSearch($any($event.target).value)">
+
+  <div class="chips filters">
+    <button class="btn btn--outline btn--small" type="button" (click)="setCategory('')">All</button>
+    @for (cat of categories(); track cat.slug) {
+      <button class="btn btn--outline btn--small" type="button" (click)="setCategory(cat.slug)">{{ cat.name }}</button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="center-state">Loading…</div>
+  } @else if (error()) {
+    <div class="center-state">
+      <p>Couldn't load products.</p>
+      <button class="btn" type="button" (click)="load()">Retry</button>
+    </div>
+  } @else if (items().length === 0) {
+    <p class="muted">No products match your search.</p>
+  } @else {
+    <div class="list">
+      @for (product of items(); track product.id) {
+        <a class="list-item" [routerLink]="['/product', product.slug]">
+          <img [src]="product.imageUrl || '/brand/logo-mark.svg'" [alt]="product.name" class="thumb">
+          <div class="grow">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.categoryName }}</p>
+            <p class="price">₹{{ product.price }}</p>
+            @if (!product.inStock) { <p class="muted">Out of stock</p> }
+          </div>
+          <span>›</span>
+        </a>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <div class="pager">
+        <button class="btn btn--outline btn--small" type="button" [disabled]="page() === 0" (click)="previousPage()">Previous</button>
+        <span>Page {{ page() + 1 }} / {{ totalPages() }}</span>
+        <button class="btn btn--outline btn--small" type="button" [disabled]="page() >= totalPages() - 1" (click)="nextPage()">Next</button>
+      </div>
+    }
+  }
+</div>

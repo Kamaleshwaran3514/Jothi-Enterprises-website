@@ -1,0 +1,8 @@
+@use 'tokens' as *;
+.back { color: $forest; font-size: 0.85rem; text-decoration: none; }
+h1 { font-size: 1.4rem; }
+.section-title { font-size: 1.1rem; margin-top: $space-6; }
+.card h3 { margin: 0 0 $space-2; font-size: 0.95rem; }
+.card p { margin: 0; }
+.actions { display: grid; gap: $space-2; margin-top: $space-5; }
+.notice { color: $success; font-size: 0.85rem; }

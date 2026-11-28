@@ -1,0 +1,14 @@
+@use 'tokens' as *;
+
+.channel-switch { display: flex; gap: $space-2; margin-bottom: $space-4;
+  button {
+    flex: 1; min-height: 40px; border: 1px solid $line; border-radius: $radius-sm;
+    background: $surface; color: $muted; font-weight: 600; cursor: pointer;
+    &.active { background: $forest; color: $white; border-color: $forest; }
+  }
+}
+.resend { display: flex; align-items: center; gap: $space-3; margin-block: $space-4; }
+.text-button { border: 0; background: none; color: $herbal; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.text-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.muted { color: $muted; font-size: 0.82rem; }
+app-otp-input { display: block; margin-block: $space-5; }

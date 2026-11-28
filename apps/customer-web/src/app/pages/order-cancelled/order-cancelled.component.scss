@@ -1,0 +1,8 @@
+@use 'tokens' as *;
+.result-card { max-width: 620px; margin: $space-7 auto; padding: $space-7 $space-6; text-align: center; background: $white; border: 1px solid $line; border-radius: $radius-md; box-shadow: $shadow-sm; }
+.result-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto $space-5; border-radius: 50%; background: rgba($error, 0.12); color: $error; font-size: 2rem; font-weight: 700; }
+h1 { font-size: 1.9rem; }
+p { color: $muted; }
+.order-number { margin-top: $space-4; color: $ink; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: $space-3; margin-top: $space-6; }
+@media (max-width: 520px) { .actions { flex-direction: column; } }

@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Jothi Enterprises</span>
+    <h1>Your orders</h1>
+
+    @if (loading()) {
+      <div class="state-box">Loading your orders…</div>
+    } @else if (error()) {
+      <div class="state-box">
+        <strong>We couldn't load your orders.</strong>
+        <button class="btn-primary" type="button" (click)="load()">Retry</button>
+      </div>
+    } @else if (orders().length === 0) {
+      <div class="state-box">
+        <strong>No orders yet.</strong>
+        <p>When you place an order, it will appear here with tracking and invoice options.</p>
+        <a class="btn-primary" routerLink="/products">Browse products</a>
+      </div>
+    } @else {
+      <div class="orders">
+        @for (order of orders(); track order.orderNumber) {
+          <a class="card order" [routerLink]="['/orders', order.orderNumber]">
+            <div>
+              <strong>{{ order.orderNumber }}</strong>
+              <span>{{ order.itemCount }} item(s) · {{ order.createdAt | date: 'medium' }}</span>
+            </div>
+            <span class="pill" [class.pill--paid]="order.paymentStatus === 'CAPTURED'">{{ order.paymentStatus }}</span>
+            <strong class="total">₹{{ order.total }}</strong>
+            <span class="arrow">→</span>
+          </a>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+        <nav class="pagination" aria-label="Order pagination">
+          @for (p of pages; track p) {
+            <button type="button" [class.active]="p === page()" (click)="goToPage(p)">{{ p + 1 }}</button>
+          }
+        </nav>
+      }
+    }
+  </div>
+</section>

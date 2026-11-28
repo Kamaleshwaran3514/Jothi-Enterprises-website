@@ -1,0 +1,14 @@
+<section class="section">
+  <div class="container">
+    <div class="result-card">
+      <span class="result-icon" aria-hidden="true">×</span>
+      <h1>Order successfully cancelled</h1>
+      <p>Your cancellation has been recorded. Any reserved stock has been released.</p>
+      @if (orderNumber) { <p class="order-number">Order <strong>{{ orderNumber }}</strong></p> }
+      <div class="actions">
+        <a class="btn-primary" routerLink="/orders">View my orders</a>
+        <a class="btn-ghost" routerLink="/products">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+</section>

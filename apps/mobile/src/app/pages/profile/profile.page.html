@@ -1,0 +1,50 @@
+<div class="page">
+  <h1>Profile</h1>
+
+  @if (auth.isLoggedIn()) {
+    <div class="hero">
+      <img src="brand/logo-mark.svg" alt="Jothi Enterprises">
+      <h2>{{ auth.user()?.fullName || 'Jothi customer' }}</h2>
+      <p class="muted">{{ auth.user()?.email }}</p>
+    </div>
+
+    @if (saved()) { <p class="success">Profile updated.</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate class="auth-form">
+      <input class="je-input" formControlName="fullName" type="text" placeholder="Full name">
+      <input class="je-input" formControlName="phone" type="tel" placeholder="Mobile number">
+      <button class="je-button" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save changes' }}</button>
+    </form>
+
+    <button class="je-button je-button--clear" type="button" (click)="logout()">Sign out</button>
+  } @else {
+    <div class="hero">
+      <img src="brand/logo-mark.svg" alt="Jothi Enterprises">
+      <h2>{{ stage() === 'mobile' ? 'Welcome back' : 'Verify your number' }}</h2>
+      <p class="muted">Sign in with a one-time password sent to your mobile.</p>
+    </div>
+
+    @if (notice()) { <p class="success" role="status">{{ notice() }}</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+    @if (stage() === 'mobile') {
+      <form [formGroup]="mobileForm" (ngSubmit)="sendOtp()" novalidate class="auth-form">
+        <input class="je-input" formControlName="mobile" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
+        <button class="je-button" type="submit" [disabled]="busy()">{{ busy() ? 'Sending OTP…' : 'Send OTP' }}</button>
+      </form>
+      <button class="je-button je-button--clear" type="button" (click)="router.navigate(['/login'])">Sign in with email</button>
+      <button class="je-button je-button--clear" type="button" (click)="router.navigate(['/register'])">Create account</button>
+    } @else {
+      <p>OTP sent to <strong>{{ maskedMobile() }}</strong>.</p>
+      <app-otp-input [value]="otp()" (valueChange)="otp.set($event)"></app-otp-input>
+      <button class="je-button" type="button" [disabled]="busy() || otp().length !== 6" (click)="verify()">
+        {{ busy() ? 'Verifying…' : 'Verify & sign in' }}
+      </button>
+      <div class="resend">
+        <button class="je-button je-button--clear" type="button" [disabled]="countdown() > 0 || busy()" (click)="resend()">Resend OTP</button>
+        @if (countdown() > 0) { <span class="muted">Available in {{ countdown() }}s</span> }
+      </div>
+    }
+  }
+</div>

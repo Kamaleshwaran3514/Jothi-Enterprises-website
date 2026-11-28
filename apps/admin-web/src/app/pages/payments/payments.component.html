@@ -1,0 +1,76 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Finance</span>
+    <h1>Payment records</h1>
+    <p>Every payment attempt recorded by the store.</p>
+  </div>
+  <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+</div>
+
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+<div class="summary">
+  <article class="card summary__item">
+    <span>Records</span>
+    <strong>{{ items().length }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>Signature verified</span>
+    <strong>{{ verifiedCount() }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>Captured amount</span>
+    <strong>₹{{ capturedTotal() }}</strong>
+  </article>
+</div>
+
+<section class="card table-card">
+  <div class="table-toolbar">
+    <label class="search">
+      <span class="sr-only">Search payments</span>
+      <input #searchBox type="search" placeholder="Search order, provider or method" (input)="search.set(searchBox.value)">
+    </label>
+    <label class="filter">
+      Status
+      <select #statusFilter (change)="status.set(statusFilter.value)">
+        @for (option of statuses; track option) { <option [value]="option" [selected]="option === status()">{{ option }}</option> }
+      </select>
+    </label>
+    <span class="count">{{ filtered().length }} of {{ items().length }}</span>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">Loading payment records…</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order</th><th>Provider</th><th>Method</th><th>Status</th>
+            <th class="right">Amount</th><th>Signature</th><th>Paid at</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of filtered(); track row.id) {
+            <tr>
+              <td><strong>{{ row.orderNumber }}</strong></td>
+              <td>{{ row.provider }}</td>
+              <td>{{ row.method || '—' }}</td>
+              <td><span class="badge" [class]="statusClass(row.status)">{{ row.status }}</span></td>
+              <td class="right">₹{{ row.amount }}</td>
+              <td>
+                @if (row.signatureVerified) { <span class="badge badge--verified">Verified</span> }
+                @else { <span class="muted">—</span> }
+              </td>
+              <td class="muted">{{ row.paidAt || '—' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="empty">
+              {{ search() || status() !== 'ALL' ? 'No payments match these filters.' : 'No payment records yet.' }}
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

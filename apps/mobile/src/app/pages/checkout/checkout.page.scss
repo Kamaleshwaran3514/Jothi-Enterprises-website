@@ -1,0 +1,21 @@
+@use 'tokens' as *;
+.back { color: $forest; font-size: 0.85rem; text-decoration: none; }
+.section-title { font-size: 1.1rem; margin-top: $space-6; }
+.address { cursor: pointer; input { width: 18px; } }
+.address-form { display: grid; gap: $space-2; margin-bottom: $space-5; }
+.totals { display: grid; gap: $space-3; margin-block: $space-4;
+  div { display: flex; justify-content: space-between; gap: $space-3; font-size: 0.9rem; }
+  span { color: $muted; }
+  .discount { color: $success; }
+  .grand { padding-top: $space-3; border-top: 1px solid $line; font-size: 1.1rem; color: $forest; }
+}
+.notice { color: $success; font-size: 0.85rem; }
+.payment-options { display: grid; gap: $space-2; margin-bottom: $space-4; }
+.payment-option {
+  @include card;
+  display: flex; align-items: flex-start; gap: $space-2; padding: $space-3;
+  input { margin-top: 4px; accent-color: $forest; }
+  span { display: grid; gap: 2px; }
+  small { color: $muted; font-size: 0.78rem; line-height: 1.4; }
+  &--active { border-color: $forest; background: rgba($forest, 0.04); }
+}

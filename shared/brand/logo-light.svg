@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 104" role="img" aria-labelledby="title desc">
+  <title id="title">Jothi Enterprises</title>
+  <desc id="desc">Jothi Enterprises — herbal and natural products. A green leaf mark with a gold sun, beside the business name in white on a dark background.</desc>
+  <defs>
+    <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B8C56"/>
+      <stop offset="1" stop-color="#174D35"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 12)">
+    <circle cx="40" cy="40" r="38" fill="#F2EBDD"/>
+    <circle cx="40" cy="40" r="31" fill="none" stroke="#D9A441" stroke-width="2"/>
+    <circle cx="40" cy="40" r="7" fill="#D9A441"/>
+    <path d="M40 40 C40 18 58 10 72 12 C72 32 60 46 40 40 Z" fill="url(#leafLight)"/>
+    <path d="M40 40 C40 20 24 12 10 14 C10 34 22 46 40 40 Z" fill="#5B8C56" opacity="0.72"/>
+    <path d="M40 40 C38 56 34 64 24 70 C36 70 46 60 40 40 Z" fill="#174D35"/>
+  </g>
+  <g font-family="Poppins, Segoe UI, sans-serif" transform="translate(100 30)">
+    <text x="0" y="30" font-size="31" font-weight="600" fill="#FFFFFF" letter-spacing="-0.6">Jothi Enterprises</text>
+    <text x="1" y="52" font-size="12.5" font-weight="500" fill="#E8BD63" letter-spacing="3.4">HERBAL &amp; NATURAL</text>
+  </g>
+</svg>

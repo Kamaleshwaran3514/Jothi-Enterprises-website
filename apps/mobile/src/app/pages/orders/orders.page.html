@@ -1,0 +1,24 @@
+<div class="page">
+  <div class="appbar"><h1>Your orders</h1></div>
+  @if (loading()) {
+    <div class="center-state">Loading…</div>
+  } @else if (orders().length === 0) {
+    <div class="center-state">
+      <h2>No orders yet</h2>
+      <a class="btn" routerLink="/tabs/shop">Start shopping</a>
+    </div>
+  } @else {
+    <div class="list">
+      @for (order of orders(); track order.orderNumber) {
+        <a class="list-item" [routerLink]="['/orders', order.orderNumber]">
+          <div class="grow">
+            <h3>{{ order.orderNumber }}</h3>
+            <p>{{ order.itemCount }} item(s) · {{ order.createdAt | date: 'medium' }}</p>
+            <p>{{ order.paymentStatus }} · <span class="price">₹{{ order.total }}</span></p>
+          </div>
+          <span>›</span>
+        </a>
+      }
+    </div>
+  }
+</div>

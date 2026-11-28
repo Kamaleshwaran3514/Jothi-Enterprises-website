@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="appbar"><h1>Jothi Enterprises</h1></div>
+
+  <section class="hero">
+    <img src="brand/logo-mark.svg" alt="Jothi Enterprises" class="brand-mark">
+    <h2>Nature's goodness, carefully crafted.</h2>
+    <p class="muted">Pure herbal and natural products, delivered across India.</p>
+    <a class="btn" routerLink="/tabs/shop">Shop collection</a>
+  </section>
+
+  <h2 class="section-title">Shop by category</h2>
+  <div class="chips">
+    @for (cat of categories(); track cat.slug) {
+      <a class="btn btn--outline btn--small" [routerLink]="['/tabs/shop']" [queryParams]="{ category: cat.slug }">{{ cat.name }}</a>
+    }
+  </div>
+
+  <h2 class="section-title">Featured products</h2>
+  @if (loading()) {
+    <div class="center-state">Loading products…</div>
+  } @else if (items().length === 0) {
+    <p class="muted">No featured products available.</p>
+  } @else {
+    <div class="list">
+      @for (product of items(); track product.id) {
+        <a class="list-item" [routerLink]="['/product', product.slug]">
+          <img [src]="product.imageUrl || '/brand/logo-mark.svg'" [alt]="product.name" class="thumb">
+          <div class="grow">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.shortDescription }}</p>
+            <p class="price">₹{{ product.price }}</p>
+          </div>
+          <span>›</span>
+        </a>
+      }
+    </div>
+  }
+</div>

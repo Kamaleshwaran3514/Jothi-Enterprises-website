@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="appbar"><button type="button" class="back" (click)="goBack()">← Back</button><h2>Product</h2></div>
+
+  @if (loading()) {
+    <div class="center-state">Loading…</div>
+  } @else if (product(); as item) {
+    <img class="hero-image" [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.name">
+    <h1>{{ item.name }}</h1>
+    <p class="muted">{{ item.categoryName }}</p>
+    <h2 class="price">₹{{ item.price }}</h2>
+    @if (item.compareAtPrice) { <p class="muted">MRP ₹{{ item.compareAtPrice }}</p> }
+    <p>{{ item.shortDescription }}</p>
+    <p class="stock" [class.out]="!item.inStock">{{ item.inStock ? '✓ In stock' : 'Out of stock' }}</p>
+
+    @if (notice()) { <p class="notice">{{ notice() }}</p> }
+
+    <div class="actions">
+      <button class="btn btn--block" type="button" [disabled]="busy() || !item.inStock" (click)="addToCart()">
+        {{ busy() ? 'Adding…' : (item.inStock ? 'Add to cart' : 'Out of stock') }}
+      </button>
+      <button class="btn btn--outline btn--block" type="button" (click)="toggleWishlist()">♡ Save to wishlist</button>
+    </div>
+
+    <h2 class="section-title">About this product</h2>
+    <p>{{ item.description }}</p>
+
+    <div class="list variants">
+      @for (variant of item.variants; track variant.id) {
+        <div class="card">
+          <h3>{{ variant.sku }}</h3>
+          <p class="muted">{{ variant.availableQuantity }} available</p>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="center-state">Product not found.</div>
+  }
+</div>

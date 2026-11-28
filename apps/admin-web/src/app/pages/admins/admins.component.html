@@ -1,0 +1,87 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Access control</span>
+    <h1>Administrators</h1>
+    <p>Create and review the accounts that can access this console.</p>
+  </div>
+  <div class="row-actions">
+    <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+    <button class="btn-primary" type="button" (click)="openForm()">+ New admin</button>
+  </div>
+</div>
+
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+@if (showForm()) {
+  <form class="card panel" [formGroup]="form" (ngSubmit)="create()" novalidate>
+    <h2>New administrator</h2>
+    <p class="hint">The account is provisioned with OTP sign-in only. No password is created or stored.</p>
+    <div class="form-grid">
+      <label>
+        Full name
+        <input type="text" formControlName="fullName" placeholder="e.g. Jothi Manager">
+        @if (fieldError('fullName')) { <span class="field-error">{{ fieldError('fullName') }}</span> }
+      </label>
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="name@example.com">
+        @if (fieldError('email')) { <span class="field-error">{{ fieldError('email') }}</span> }
+      </label>
+      <label>
+        Mobile number
+        <input type="tel" formControlName="mobile" inputmode="numeric" placeholder="10-digit number">
+        @if (fieldError('mobile')) { <span class="field-error">{{ fieldError('mobile') }}</span> }
+      </label>
+      <label class="check">
+        <input type="checkbox" formControlName="superAdmin"> Grant super admin role
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" type="submit" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Creating…' : 'Create administrator' }}
+      </button>
+      <button class="btn-ghost" type="button" (click)="closeForm()">Cancel</button>
+    </div>
+  </form>
+}
+
+<section class="card table-card">
+  <div class="table-toolbar">
+    <div>
+      <strong>Administrator accounts</strong>
+      <span>Only super admins can create or view these accounts.</span>
+    </div>
+    <span class="count">{{ accounts().length }} on this page</span>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">Loading administrators…</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          @for (account of accounts(); track account.id) {
+            <tr>
+              <td><strong>{{ account.fullName }}</strong></td>
+              <td>{{ account.email }}</td>
+              <td>{{ account.phone || '—' }}</td>
+              <td><span class="badge" [class.badge--super]="account.roles.includes('ROLE_SUPER_ADMIN')">{{ roleLabel(account) }}</span></td>
+              <td>
+                <span class="badge" [class.badge--off]="!account.enabled">{{ account.enabled ? 'Active' : 'Disabled' }}</span>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="empty">No administrator accounts found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button class="btn-ghost" type="button" [disabled]="page() === 0" (click)="nextPage(-1)">Previous</button>
+      <span>Page {{ page() + 1 }} / {{ totalPages() || 1 }}</span>
+      <button class="btn-ghost" type="button" [disabled]="page() + 1 >= totalPages()" (click)="nextPage(1)">Next</button>
+    </div>
+  }
+</section>

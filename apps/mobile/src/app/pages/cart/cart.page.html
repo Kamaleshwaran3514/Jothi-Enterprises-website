@@ -1,0 +1,49 @@
+<div class="page">
+  <div class="appbar"><h1>Your cart</h1></div>
+
+  @if (loading()) {
+    <div class="center-state">Loading…</div>
+  } @else if (!cart() || cart()!.items.length === 0) {
+    <div class="center-state">
+      <h2>Your cart is empty</h2>
+      <a class="btn" routerLink="/tabs/shop">Browse products</a>
+    </div>
+  } @else if (cart(); as basket) {
+    <div class="list">
+      @for (item of basket.items; track item.variantId) {
+        <div class="list-item">
+          <img [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.productName" class="thumb">
+          <div class="grow">
+            <h3>{{ item.productName }}</h3>
+            <p>₹{{ item.unitPrice }} each</p>
+            <p class="price">₹{{ item.lineTotal }}</p>
+          </div>
+          <div class="qty">
+            <button class="btn btn--outline btn--small" type="button" (click)="update(item.variantId, item.quantity - 1)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button class="btn btn--outline btn--small" type="button" (click)="update(item.variantId, item.quantity + 1)">+</button>
+            <button class="btn btn--small" type="button" (click)="remove(item.variantId)">✕</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="coupon">
+      <input class="input" [(ngModel)]="coupon" placeholder="Coupon code">
+      <button class="btn btn--outline" type="button" (click)="applyCoupon()">Apply</button>
+    </div>
+    @if (notice()) { <p class="notice">{{ notice() }}</p> }
+
+    <div class="totals card">
+      <div><span>Subtotal</span><strong>₹{{ basket.subtotal }}</strong></div>
+      @if (basket.discount > 0) {
+        <div class="discount"><span>Coupon ({{ basket.couponCode }})</span><strong>− ₹{{ basket.discount }}</strong></div>
+      }
+      <div><span>Delivery</span><strong>{{ basket.deliveryCharge === 0 ? 'FREE' : '₹' + basket.deliveryCharge }}</strong></div>
+      <div><span>GST</span><strong>₹{{ basket.tax }}</strong></div>
+      <div class="grand"><span>Total</span><strong>₹{{ basket.total }}</strong></div>
+    </div>
+
+    <button class="btn btn--block" type="button" (click)="checkout()">Continue to checkout</button>
+  }
+</div>

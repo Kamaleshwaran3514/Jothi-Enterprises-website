@@ -1,0 +1,17 @@
+@use 'tokens' as *;
+.page-head { margin-bottom: $space-5; h1 { font-size: 1.8rem; margin: 0; } }
+.alert { padding: $space-3 $space-4; background: $cream; border-left: 3px solid $gold; color: $muted; font-size: 0.85rem; margin-bottom: $space-4; }
+.layout { display: grid; grid-template-columns: 1fr 320px; gap: $space-4; align-items: start;
+  @media (max-width: 900px) { grid-template-columns: 1fr; } }
+.table-wrap { padding: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th { text-align: left; color: $muted; font-weight: 500; padding: $space-3; border-bottom: 1px solid $line; }
+td { padding: $space-3; border-bottom: 1px solid $line; }
+.right { text-align: right; }
+.panel { padding: $space-5; display: grid; gap: $space-3;
+  h2 { font-size: 1.1rem; }
+  label { display: grid; gap: $space-2; font-size: 0.8rem; font-weight: 600; color: $forest; }
+  input, select { min-height: 38px; padding: $space-2; border: 1px solid $line; border-radius: $radius-sm; font-family: $font-body; }
+  .check { display: flex; align-items: center; gap: $space-2; }
+  .check input { width: auto; min-height: auto; }
+}

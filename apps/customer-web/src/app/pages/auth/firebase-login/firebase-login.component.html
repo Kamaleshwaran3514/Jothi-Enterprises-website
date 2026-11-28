@@ -1,0 +1,16 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <img src="brand/logo.svg" alt="Jothi Enterprises" width="170" height="38">
+    <h1>Sign in</h1>
+    <p>Use your Google account to continue. Your saved profile comes back with you.</p>
+
+    @if (!ready()) {
+      <div class="form-alert" role="alert">Google sign-in is not configured on this server yet.</div>
+    } @else {
+      @if (google.error()) {
+        <div class="form-alert" role="alert">{{ google.error() }}</div>
+      }
+      <div id="google-signin-button" class="google-signin-button"></div>
+    }
+  </div>
+</section>

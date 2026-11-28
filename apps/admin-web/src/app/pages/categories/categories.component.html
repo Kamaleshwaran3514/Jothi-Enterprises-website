@@ -1,0 +1,85 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Catalogue</span>
+    <h1>Categories</h1>
+    <p>Group products into collections your customers can browse.</p>
+  </div>
+  <div class="row-actions">
+    <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+    <button class="btn-primary" type="button" (click)="openNew()">+ New category</button>
+  </div>
+</div>
+
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+@if (showForm()) {
+  <form class="card panel" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <h2>{{ editingId() ? 'Edit category' : 'New category' }}</h2>
+    <div class="form-grid">
+      <label>Name<input type="text" formControlName="name" placeholder="e.g. Skin care"></label>
+      <label>Slug<input type="text" formControlName="slug" placeholder="skin-care"></label>
+      <label class="wide">Description<textarea rows="2" formControlName="description" placeholder="Short description shown on the storefront"></textarea></label>
+      <label class="wide">Image URL<input type="text" formControlName="imageUrl" placeholder="https://…"></label>
+      <label>Sort order<input type="number" formControlName="sortOrder" min="0"></label>
+      <label class="check"><input type="checkbox" formControlName="active"> Active</label>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" type="submit" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Saving…' : 'Save category' }}
+      </button>
+      <button class="btn-ghost" type="button" (click)="closeForm()">Cancel</button>
+    </div>
+  </form>
+}
+
+<section class="card table-card">
+  <div class="table-toolbar">
+    <label class="search">
+      <span class="sr-only">Search categories</span>
+      <input #searchBox type="search" placeholder="Search by name or slug" (input)="search.set(searchBox.value)">
+    </label>
+    <span class="count">{{ filtered().length }} of {{ items().length }}</span>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">Loading categories…</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Category</th><th>Slug</th><th class="right">Products</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          @for (category of filtered(); track category.id) {
+            <tr>
+              <td>
+                <div class="category">
+                  @if (category.imageUrl) {
+                    <img class="thumb" [src]="category.imageUrl" alt="" width="44" height="44">
+                  } @else {
+                    <span class="thumb thumb--empty" aria-hidden="true">▦</span>
+                  }
+                  <span>
+                    <strong>{{ category.name }}</strong>
+                    @if (category.description) { <small>{{ category.description }}</small> }
+                  </span>
+                </div>
+              </td>
+              <td><code>{{ category.slug }}</code></td>
+              <td class="right"><span class="count-badge">{{ category.productCount }}</span></td>
+              <td class="actions">
+                <button class="link-button" type="button" (click)="edit(category)">Edit</button>
+                <button class="link-button danger" type="button" (click)="remove(category)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="empty">
+              {{ search() ? 'No categories match your search.' : 'No categories yet. Add your first one above.' }}
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

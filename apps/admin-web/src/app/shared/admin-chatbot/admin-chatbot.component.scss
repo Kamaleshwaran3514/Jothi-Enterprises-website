@@ -1,0 +1,166 @@
+@use 'tokens' as *;
+
+.chat-fab {
+  position: fixed;
+  right: $space-5;
+  bottom: $space-5;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 50%;
+  background: $forest;
+  color: $white;
+  font-size: 1.3rem;
+  box-shadow: $shadow-md;
+  cursor: pointer;
+
+  &:hover { transform: translateY(-2px); box-shadow: $shadow-lg; }
+}
+
+.chat-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: $radius-pill;
+  background: $error;
+  color: $white;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.chat-panel {
+  position: fixed;
+  right: $space-5;
+  bottom: calc($space-5 + 66px);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 2 * $space-4));
+  max-height: min(600px, calc(100dvh - 140px));
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius-md;
+  background: $white;
+  box-shadow: $shadow-lg;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-4;
+  background: $forest;
+  color: $white;
+
+  strong { display: block; font-family: $font-heading; font-size: 0.95rem; }
+  span { display: block; color: $gold; font-size: 0.72rem; }
+}
+
+.chat-close { border: 0; background: transparent; color: $white; cursor: pointer; }
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4;
+  overflow-y: auto;
+  background: $surface;
+  flex: 1;
+}
+
+.chat-bubble {
+  align-self: flex-start;
+  max-width: 90%;
+  padding: $space-3 $space-4;
+  border: 1px solid $line;
+  border-radius: $radius-md $radius-md $radius-md 4px;
+  background: $white;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+
+  &--user {
+    align-self: flex-end;
+    border-color: $forest;
+    background: $forest;
+    color: $white;
+    border-radius: $radius-md $radius-md 4px $radius-md;
+  }
+}
+
+.chat-link {
+  display: inline-block;
+  margin-top: $space-2;
+  padding: $space-2 $space-3;
+  border-radius: $radius-pill;
+  background: rgba($herbal, 0.12);
+  color: $forest;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chat-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  padding: $space-3 $space-4 $space-2;
+
+  button {
+    flex: none;
+    padding: $space-2 $space-3;
+    border: 1px solid $line;
+    border-radius: $radius-pill;
+    background: $white;
+    color: $forest;
+    font-size: 0.76rem;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { border-color: $forest; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+}
+
+.chat-form {
+  display: flex;
+  gap: $space-2;
+  padding: $space-3 $space-4 $space-4;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 $space-3;
+    border: 1px solid $line;
+    border-radius: $radius-pill;
+    font-size: 0.84rem;
+  }
+
+  button {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: $forest;
+    color: $white;
+    cursor: pointer;
+
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-fab { right: $space-4; bottom: $space-4; width: 50px; height: 50px; }
+  .chat-panel { right: $space-3; bottom: calc($space-3 + 60px); }
+}

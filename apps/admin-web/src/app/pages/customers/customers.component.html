@@ -1,0 +1,86 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">People</span>
+    <h1>Customers</h1>
+    <p>Accounts registered with Jothi Enterprises.</p>
+  </div>
+  <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+</div>
+
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+<div class="summary">
+  <article class="card summary__item">
+    <span>On this page</span>
+    <strong>{{ customers().length }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>Active</span>
+    <strong>{{ activeCount() }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>Locked</span>
+    <strong>{{ lockedCount() }}</strong>
+  </article>
+</div>
+
+<section class="card table-card">
+  <div class="table-toolbar">
+    <label class="search">
+      <span class="sr-only">Search customers</span>
+      <input #searchBox type="search" placeholder="Search name, email or phone" (input)="search.set(searchBox.value)">
+    </label>
+    <label class="filter">
+      Status
+      <select #statusFilter (change)="status.set(statusFilter.value)">
+        @for (option of statuses; track option) { <option [value]="option" [selected]="option === status()">{{ option }}</option> }
+      </select>
+    </label>
+    <span class="count">{{ filtered().length }} of {{ customers().length }} on this page</span>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">Loading customers…</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Email</th><th>Phone</th><th>Joined</th>
+            <th class="right">Orders</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of filtered(); track customer.id) {
+            <tr>
+              <td><strong>{{ customer.fullName }}</strong><small>{{ customer.roles.join(', ') }}</small></td>
+              <td>{{ customer.email }}</td>
+              <td>{{ customer.phone || '—' }}</td>
+              <td class="muted">{{ customer.createdAt | date: 'dd MMM yyyy' }}</td>
+              <td class="right">{{ customer.orderCount }}</td>
+              <td><span class="badge" [class]="statusClass(customer)">{{ statusLabel(customer) }}</span></td>
+              <td class="actions">
+                <button class="link-button" type="button" (click)="setStatus(customer, !customer.enabled, customer.locked)">
+                  {{ customer.enabled ? 'Disable' : 'Enable' }}
+                </button>
+                <button class="link-button" type="button" (click)="setStatus(customer, customer.enabled, !customer.locked)">
+                  {{ customer.locked ? 'Unlock' : 'Lock' }}
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="empty">
+              {{ search() || status() !== 'ALL' ? 'No customers match these filters.' : 'No customers yet.' }}
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button class="btn-ghost" type="button" [disabled]="page() === 0" (click)="nextPage(-1)">Previous</button>
+      <span>Page {{ page() + 1 }} / {{ totalPages() || 1 }}</span>
+      <button class="btn-ghost" type="button" [disabled]="page() + 1 >= totalPages()" (click)="nextPage(1)">Next</button>
+    </div>
+  }
+</section>

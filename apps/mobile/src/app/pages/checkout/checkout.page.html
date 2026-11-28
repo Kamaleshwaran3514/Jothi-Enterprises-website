@@ -1,0 +1,69 @@
+<div class="page">
+  <div class="appbar"><a routerLink="/tabs/cart" class="back">← Back</a><h2>Checkout</h2></div>
+
+  @if (message()) { <p class="notice">{{ message() }}</p> }
+
+  <h2 class="section-title">Delivery address</h2>
+  @if (addresses().length === 0) {
+    <p class="muted">Add a delivery address to continue.</p>
+  } @else {
+    <div class="list">
+      @for (address of addresses(); track address.id) {
+        <label class="list-item address">
+          <input type="radio" name="address" [value]="address.id" [checked]="selectedAddress() === address.id"
+                 (change)="selectedAddress.set(address.id)">
+          <div class="grow">
+            <h3>{{ address.label }} — {{ address.recipientName }}</h3>
+            <p>{{ address.line1 }}, {{ address.city }} {{ address.postalCode }}</p>
+          </div>
+        </label>
+      }
+    </div>
+  }
+
+  <h3 class="section-title">Add a new address</h3>
+  <div class="address-form">
+    <input class="input" [(ngModel)]="newAddress.recipientName" placeholder="Recipient name">
+    <input class="input" [(ngModel)]="newAddress.phone" placeholder="10-digit mobile">
+    <input class="input" [(ngModel)]="newAddress.line1" placeholder="Address line 1">
+    <input class="input" [(ngModel)]="newAddress.city" placeholder="City">
+    <input class="input" [(ngModel)]="newAddress.state" placeholder="State">
+    <input class="input" [(ngModel)]="newAddress.postalCode" placeholder="PIN code">
+    <button class="btn btn--outline" type="button" (click)="addAddress()">Add address</button>
+  </div>
+
+  @if (cart(); as basket) {
+    <h2 class="section-title">Order summary</h2>
+    <div class="totals card">
+      <div><span>Subtotal</span><strong>₹{{ basket.subtotal }}</strong></div>
+      @if (basket.discount > 0) { <div class="discount"><span>Coupon</span><strong>− ₹{{ basket.discount }}</strong></div> }
+      <div><span>Delivery</span><strong>{{ basket.deliveryCharge === 0 ? 'FREE' : '₹' + basket.deliveryCharge }}</strong></div>
+      <div><span>GST</span><strong>₹{{ basket.tax }}</strong></div>
+      <div class="grand"><span>Total</span><strong>₹{{ basket.total }}</strong></div>
+    </div>
+  }
+
+  <h3 class="section-title">Payment method</h3>
+  <div class="payment-options">
+    <label class="payment-option" [class.payment-option--active]="paymentMethod() === 'ONLINE'">
+      <input type="radio" name="paymentMethod" [checked]="paymentMethod() === 'ONLINE'" (change)="paymentMethod.set('ONLINE')">
+      <span><strong>Pay online</strong><small>Card, UPI / Google Pay or netbanking via Razorpay</small></span>
+    </label>
+    <label class="payment-option" [class.payment-option--active]="paymentMethod() === 'COD'">
+      <input type="radio" name="paymentMethod" [checked]="paymentMethod() === 'COD'" (change)="paymentMethod.set('COD')">
+      <span><strong>Cash on delivery</strong><small>Pay in cash when your order arrives</small></span>
+    </label>
+  </div>
+
+  <p class="muted">
+    @if (paymentMethod() === 'COD') {
+      Order confirmed now — keep exact change ready at delivery.
+    } @else {
+      Payments are processed by Razorpay. No payment is taken until you complete checkout.
+    }
+  </p>
+
+  <button class="btn btn--block" type="button" [disabled]="placing() || addresses().length === 0" (click)="placeOrder()">
+    {{ placing() ? 'Creating order…' : paymentMethod() === 'COD' ? 'Place order (Cash on delivery)' : 'Place order' }}
+  </button>
+</div>

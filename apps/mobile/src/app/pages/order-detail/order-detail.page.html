@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="appbar"><a routerLink="/tabs/orders" class="back">← Back</a><h2>Order details</h2></div>
+
+  @if (loading()) {
+    <div class="center-state">Loading…</div>
+  } @else if (order(); as order) {
+    <h1>{{ order.orderNumber }}</h1>
+    <p class="muted">{{ order.createdAt | date: 'medium' }}</p>
+    <p><strong>Status:</strong> {{ order.status }} · <strong>Payment:</strong> {{ order.paymentStatus }}</p>
+    @if (paymentResult === 'cod') {
+      <p class="notice">Order confirmed with Cash on Delivery. Pay in cash when it arrives.</p>
+    }
+    @if (message()) { <p class="notice">{{ message() }}</p> }
+
+    <h2 class="section-title">Items</h2>
+    <div class="list">
+      @for (item of order.items; track item.sku) {
+        <div class="card">
+          <h3>{{ item.productName }}</h3>
+          <p class="muted">Qty {{ item.quantity }} · ₹{{ item.lineTotal }}</p>
+        </div>
+      }
+    </div>
+
+    <h2 class="section-title">Tracking</h2>
+    @if (order.shipment; as shipment) {
+      <p>{{ shipment.status }} · {{ shipment.carrier || 'Carrier pending' }} · {{ shipment.trackingNumber || '—' }}</p>
+    } @else {
+      <p class="muted">Shipment details will appear after dispatch.</p>
+    }
+
+    <h2 class="section-title">Total: ₹{{ order.total }}</h2>
+
+    <div class="actions">
+      <button class="btn btn--outline btn--block" type="button" (click)="downloadInvoice()">Download invoice</button>
+      @if (order.status === 'PENDING_PAYMENT') {
+        <button class="btn btn--outline btn--block" type="button" (click)="cancel()">Cancel order</button>
+      }
+      @if (order.paymentStatus === 'CAPTURED') {
+        <button class="btn btn--outline btn--block" type="button" (click)="refund()">Request refund</button>
+      }
+    </div>
+  } @else {
+    <div class="center-state">Order not found.</div>
+  }
+</div>

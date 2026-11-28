@@ -1,0 +1,45 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <img src="brand/logo.svg" alt="Jothi Enterprises" width="170" height="38">
+    <h1>Sign in with Firebase</h1>
+    <p>Use your Google account or a real SMS code sent to your Indian mobile number. Your saved profile comes back with you.</p>
+
+    @if (!ready()) {
+      <div class="form-alert" role="alert">Firebase sign-in is not configured on this server yet.</div>
+    } @else {
+      @if (firebase.error()) { <div class="form-alert" role="alert">{{ firebase.error() }}</div> }
+      @if (message()) { <div class="form-success" role="status">{{ message() }}</div> }
+
+      <button class="btn-primary" type="button" [disabled]="firebase.busy()" (click)="google()">
+        {{ firebase.busy() ? 'Signing in…' : 'Continue with Google' }}
+      </button>
+
+      <div class="divider"><span>or use your mobile number</span></div>
+
+      <div class="field">
+        <label for="firebase-phone">Indian mobile number</label>
+        <input id="firebase-phone" type="tel" inputmode="numeric" [value]="phone()"
+               (input)="phone.set($any($event.target).value)" placeholder="9876543210 or +919876543210">
+      </div>
+      <div id="firebase-recaptcha"></div>
+      <button class="btn-secondary" type="button" [disabled]="firebase.busy() || phone().replace(/\D/g,'').length < 10"
+              (click)="sendCode()">
+        Send OTP
+      </button>
+
+      @if (codeSent()) {
+        <div class="field">
+          <label for="firebase-code">6-digit OTP</label>
+          <input id="firebase-code" type="text" inputmode="numeric" maxlength="6"
+                 [value]="code()" (input)="code.set($any($event.target).value)">
+        </div>
+        <button class="btn-primary" type="button" [disabled]="firebase.busy() || code().length !== 6" (click)="verify()">
+          Verify & sign in
+        </button>
+        <button class="text-button" type="button" (click)="resetPhone()">Use a different number</button>
+      }
+    }
+
+    <p class="auth-footer"><a routerLink="/login">Back to other sign-in options</a></p>
+  </div>
+</section>

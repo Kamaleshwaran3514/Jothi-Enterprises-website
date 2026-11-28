@@ -1,0 +1,80 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Finance</span>
+    <h1>Refunds</h1>
+    <p>Review and process customer refund requests.</p>
+  </div>
+  <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+</div>
+
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+<div class="summary">
+  <article class="card summary__item">
+    <span>Total requests</span>
+    <strong>{{ items().length }}</strong>
+  </article>
+  <article class="card summary__item" [class.summary__item--warn]="requestedCount() > 0">
+    <span>Awaiting action</span>
+    <strong>{{ requestedCount() }}</strong>
+  </article>
+  <article class="card summary__item">
+    <span>Pending amount</span>
+    <strong>₹{{ pendingAmount() }}</strong>
+  </article>
+</div>
+
+<section class="card table-card">
+  <div class="table-toolbar">
+    <label class="search">
+      <span class="sr-only">Search refunds</span>
+      <input #searchBox type="search" placeholder="Search order, reason or provider ID" (input)="search.set(searchBox.value)">
+    </label>
+    <label class="filter">
+      Status
+      <select #statusFilter (change)="status.set(statusFilter.value)">
+        @for (option of statuses; track option) { <option [value]="option" [selected]="option === status()">{{ option }}</option> }
+      </select>
+    </label>
+    <span class="count">{{ filtered().length }} of {{ items().length }}</span>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">Loading refund requests…</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order</th><th class="right">Amount</th><th>Reason</th><th>Status</th>
+            <th>Provider ID</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of filtered(); track row.id) {
+            <tr>
+              <td><strong>{{ row.orderNumber }}</strong><br><small>{{ row.createdAt }}</small></td>
+              <td class="right">₹{{ row.amount }}</td>
+              <td>{{ row.reason || '—' }}</td>
+              <td><span class="badge" [class]="statusClass(row.status)">{{ row.status }}</span></td>
+              <td class="muted">{{ row.providerRefundId || '—' }}</td>
+              <td class="actions">
+                @if (row.status === 'REQUESTED') {
+                  <button class="link-button" type="button" (click)="process(row, true)">Approve &amp; refund</button>
+                  <button class="link-button danger" type="button" (click)="process(row, false)">Reject</button>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="empty">
+              {{ search() || status() !== 'ALL' ? 'No refunds match these filters.' : 'No refund requests yet.' }}
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

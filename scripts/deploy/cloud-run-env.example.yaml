@@ -1,0 +1,24 @@
+# Copy to cloud-run-env.yaml, fill values locally, and keep it out of Git.
+# Use `gcloud run deploy ... --env-vars-file cloud-run-env.yaml`.
+
+SPRING_PROFILES_ACTIVE: prod
+DB_URL: jdbc:mysql://<host>:3306/jothi_enterprises?useSSL=true
+DB_USERNAME: <db-user>
+DB_PASSWORD: <db-password>
+JWT_SECRET: <at-least-32-characters>
+CORS_ALLOWED_ORIGINS: https://<your-domain>,https://<admin-domain>
+FIREBASE_ENABLED: "true"
+FIREBASE_PROJECT_ID: jothi-enterprises-7f60d
+FIREBASE_GOOGLE_CLIENT_ID: <web-oauth-client-id>
+FIREBASE_SERVICE_ACCOUNT_JSON: <service-account-json>
+OTP_EMAIL_ENABLED: "true"
+SMTP_HOST: <smtp-host>
+SMTP_PORT: "587"
+SMTP_USERNAME: <smtp-user>
+SMTP_PASSWORD: <smtp-password>
+SMTP_AUTH: "true"
+SMTP_STARTTLS: "true"
+RAZORPAY_ENABLED: "false"
+RAZORPAY_KEY_ID: ""
+RAZORPAY_KEY_SECRET: ""
+RAZORPAY_WEBHOOK_SECRET: ""

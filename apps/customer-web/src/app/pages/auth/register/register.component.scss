@@ -1,0 +1,7 @@
+@use 'tokens' as *;
+.auth-card--wide { max-width: 480px; }
+.resend { display: flex; align-items: center; gap: $space-3; margin-block: $space-4; }
+.text-button { border: 0; background: none; color: $herbal; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.text-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.muted { color: $muted; font-size: 0.82rem; }
+app-otp-input { display: block; margin-block: $space-5; }

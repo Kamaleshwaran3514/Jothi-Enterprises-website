@@ -1,0 +1,14 @@
+@use 'tokens' as *;
+
+.divider {
+  display: flex; align-items: center; gap: $space-3; margin-block: $space-5;
+  color: $muted; font-size: 0.8rem;
+  &::before, &::after { content: ''; flex: 1; height: 1px; background: $line; }
+}
+.btn-secondary {
+  min-height: 44px; padding: 0 $space-5; border: 1px solid $forest; border-radius: $radius-pill;
+  background: transparent; color: $forest; font-weight: 600; cursor: pointer;
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+.text-button { border: 0; background: none; color: $herbal; font-weight: 600; cursor: pointer; text-decoration: underline; }
+#firebase-recaptcha { margin-block: $space-3; }

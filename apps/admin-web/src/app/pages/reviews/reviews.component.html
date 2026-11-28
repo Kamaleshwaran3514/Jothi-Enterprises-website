@@ -1,0 +1,31 @@
+<div class="page-head">
+  <div><span class="eyebrow">Moderation</span><h1>Reviews</h1></div>
+  <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+</div>
+@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+@if (loading()) { <div class="card empty">Loading reviews…</div> } @else {
+  @for (review of reviews(); track review.id) {
+    <article class="card review">
+      <div>
+        <strong>{{ review.productName }}</strong>
+        <span>{{ review.userEmail }} · {{ review.createdAt | date: 'medium' }}</span>
+      </div>
+      <div class="rating" aria-label="Rating">★ {{ review.rating }}/5</div>
+      @if (review.title) { <h3>{{ review.title }}</h3> }
+      <p>{{ review.comment || 'No comment' }}</p>
+      <div class="actions">
+        @if (!review.approved) {
+          <button class="btn-primary small" type="button" (click)="approve(review, true)">Approve</button>
+        } @else {
+          <button class="btn-ghost small" type="button" (click)="approve(review, false)">Hide</button>
+        }
+        <button class="btn-ghost small danger" type="button" (click)="remove(review)">Delete</button>
+      </div>
+    </article>
+  } @empty { <div class="card empty">No reviews yet.</div> }
+  <div class="pager">
+    <button class="btn-ghost" type="button" [disabled]="page() === 0" (click)="nextPage(-1)">Previous</button>
+    <span>Page {{ page() + 1 }} / {{ totalPages() || 1 }}</span>
+    <button class="btn-ghost" type="button" [disabled]="page() + 1 >= totalPages()" (click)="nextPage(1)">Next</button>
+  </div>
+}

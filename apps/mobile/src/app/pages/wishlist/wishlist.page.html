@@ -1,0 +1,24 @@
+<div class="page">
+  <div class="appbar"><h1>Wishlist</h1></div>
+  @if (loading()) {
+    <div class="center-state">Loading…</div>
+  } @else if (items().length === 0) {
+    <div class="center-state">
+      <h2>Nothing saved yet</h2>
+      <a class="btn" routerLink="/tabs/shop">Browse products</a>
+    </div>
+  } @else {
+    <div class="list">
+      @for (item of items(); track item.productId) {
+        <div class="list-item">
+          <img [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.name" class="thumb">
+          <div class="grow" (click)="view(item)">
+            <h3>{{ item.name }}</h3>
+            <p class="price">₹{{ item.price }}</p>
+          </div>
+          <button class="btn btn--small" type="button" (click)="remove(item.productId)">Remove</button>
+        </div>
+      }
+    </div>
+  }
+</div>

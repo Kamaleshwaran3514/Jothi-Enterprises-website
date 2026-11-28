@@ -1,0 +1,18 @@
+@use 'tokens' as *;
+
+.contact-grid { max-width: 720px; margin-inline: auto; }
+.contact-card { padding: $space-6;
+  h1 { font-size: 2.2rem; }
+  > p { color: $muted; }
+}
+
+.contact-details {
+  display: grid;
+  gap: $space-4;
+  margin: $space-5 0;
+
+  p { line-height: 1.7; }
+  strong { color: $forest; }
+}
+
+@media (max-width: 520px) { .contact-card { padding: $space-5; } }

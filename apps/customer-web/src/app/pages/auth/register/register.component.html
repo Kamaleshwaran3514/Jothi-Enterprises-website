@@ -1,0 +1,52 @@
+<section class="auth-page">
+  <div class="auth-card auth-card--wide">
+    <img src="brand/logo.svg" alt="Jothi Enterprises" width="170" height="38">
+
+    @if (stage() === 'details') {
+      <h1>Create your account</h1>
+      <p>Register with your mobile number. Your account is activated only after OTP verification.</p>
+      @if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+      <form [formGroup]="form" (ngSubmit)="sendOtp()" novalidate>
+        <div class="field">
+          <label for="reg-name">Full name</label>
+          <input id="reg-name" type="text" formControlName="fullName" autocomplete="name">
+          @if (form.controls.fullName.invalid && form.controls.fullName.touched) {
+            <span class="field-error">Enter your full name.</span>
+          }
+        </div>
+        <div class="field">
+          <label for="reg-mobile">Mobile number</label>
+          <input id="reg-mobile" type="tel" formControlName="mobile" inputmode="numeric" placeholder="10-digit number">
+          @if (form.controls.mobile.invalid && form.controls.mobile.touched) {
+            <span class="field-error">Enter a valid 10-digit Indian mobile number.</span>
+          }
+        </div>
+        <div class="field">
+          <label for="reg-email">Email address (optional)</label>
+          <input id="reg-email" type="email" formControlName="email" autocomplete="email">
+          @if (form.controls.email.invalid && form.controls.email.touched) {
+            <span class="field-error">Enter a valid email address.</span>
+          }
+        </div>
+        <button class="btn-primary" type="submit" [disabled]="busy()">
+          {{ busy() ? 'Sending OTP…' : 'Send OTP' }}
+        </button>
+      </form>
+      <p class="auth-footer">Already registered? <a routerLink="/login">Sign in</a></p>
+    } @else {
+      <h1>Verify your number</h1>
+      <p>Enter the 6-digit OTP sent to <strong>{{ maskedMobile() }}</strong>.</p>
+      @if (notice()) { <div class="form-success" role="status">{{ notice() }}</div> }
+      @if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+      <app-otp-input [value]="otp()" (valueChange)="otp.set($event)"></app-otp-input>
+      <button class="btn-primary" type="button" [disabled]="busy() || otp().length !== 6" (click)="verify()">
+        {{ busy() ? 'Verifying…' : 'Verify & create account' }}
+      </button>
+      <div class="resend">
+        <button class="text-button" type="button" [disabled]="countdown() > 0 || busy()" (click)="resend()">Resend OTP</button>
+        @if (countdown() > 0) { <span class="muted">Available in {{ countdown() }}s</span> }
+      </div>
+      <button class="text-button" type="button" (click)="back()">Edit details</button>
+    }
+  </div>
+</section>

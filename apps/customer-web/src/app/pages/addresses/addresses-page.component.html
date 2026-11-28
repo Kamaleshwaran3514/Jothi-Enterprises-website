@@ -1,0 +1,97 @@
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Jothi Enterprises</span>
+    <h1>Delivery addresses</h1>
+    <p class="intro">Manage where your Jothi Enterprises orders are delivered.</p>
+
+    <div class="address-layout">
+      <div>
+        @if (loading()) {
+          <div class="state-box">Loading addresses…</div>
+        } @else if (addresses().length === 0) {
+          <div class="state-box">
+            <strong>No addresses saved yet.</strong>
+            <p>Add one using the form to enable checkout.</p>
+          </div>
+        } @else {
+          @for (address of addresses(); track address.id) {
+            <article class="card address">
+              <div class="address__head">
+                <strong>{{ address.label || 'Address' }}</strong>
+                @if (address.defaultAddress) { <span class="badge">Default</span> }
+              </div>
+              <p>{{ address.recipientName }} · {{ address.phone }}</p>
+              <p>{{ address.line1 }}@if (address.line2) {, {{ address.line2 }}}</p>
+              <p>{{ address.city }}, {{ address.state }} {{ address.postalCode }} · {{ address.country }}</p>
+              <div class="address__actions">
+                <button type="button" (click)="edit(address)">Edit</button>
+                <button type="button" (click)="remove(address.id)">Delete</button>
+              </div>
+            </article>
+          }
+        }
+      </div>
+
+      <form class="card form-panel" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <h2>{{ editingId() ? 'Edit address' : 'Add a new address' }}</h2>
+
+        @if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+
+        <app-autocomplete id="a-label" formControlName="label" [options]="labels"
+                          label="Label" placeholder="Home or Office"></app-autocomplete>
+        <div class="field">
+          <label for="a-name">Recipient name</label>
+          <input id="a-name" type="text" formControlName="recipientName">
+        </div>
+        <div class="field">
+          <label for="a-phone">Mobile number</label>
+          <input id="a-phone" type="tel" formControlName="phone" placeholder="10-digit number">
+          @if (form.controls.phone.invalid && form.controls.phone.touched) { <span class="field-error">Enter a valid 10-digit number.</span> }
+        </div>
+        <div class="field">
+          <label for="a-line1">Address line 1</label>
+          <input id="a-line1" type="text" formControlName="line1">
+        </div>
+        <div class="field">
+          <label for="a-line2">Address line 2 (optional)</label>
+          <input id="a-line2" type="text" formControlName="line2">
+        </div>
+        <div class="field">
+          <label for="a-landmark">Landmark (optional)</label>
+          <input id="a-landmark" type="text" formControlName="landmark">
+        </div>
+        <div class="field-row">
+          <app-autocomplete id="a-city" formControlName="city" [options]="cities"
+                            label="City" placeholder="Start typing a city"
+                            [invalid]="form.controls.city.invalid && form.controls.city.touched"
+                            error="Enter a city"></app-autocomplete>
+          <app-autocomplete id="a-state" formControlName="state" [options]="states"
+                            label="State" placeholder="Start typing a state"
+                            [invalid]="form.controls.state.invalid && form.controls.state.touched"
+                            error="Enter a state"></app-autocomplete>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="a-pin">PIN code</label>
+            <input id="a-pin" type="text" formControlName="postalCode" placeholder="600001">
+            @if (form.controls.postalCode.invalid && form.controls.postalCode.touched) { <span class="field-error">Enter a 6-digit PIN.</span> }
+          </div>
+          <div class="field">
+            <label for="a-country">Country</label>
+            <input id="a-country" type="text" formControlName="country" maxlength="2">
+          </div>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" formControlName="defaultAddress"> Make this my default address
+        </label>
+
+        <button class="btn-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : (editingId() ? 'Update address' : 'Save address') }}
+        </button>
+        @if (editingId()) {
+          <button class="cancel" type="button" (click)="cancel()">Cancel edit</button>
+        }
+      </form>
+    </div>
+  </div>
+</section>

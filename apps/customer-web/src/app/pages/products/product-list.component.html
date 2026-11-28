@@ -1,0 +1,100 @@
+<section class="section catalogue">
+  <div class="container">
+    <span class="eyebrow">Jothi Enterprises · Shop</span>
+    <h1>Explore the natural collection</h1>
+    <p class="intro">Pure, carefully chosen herbal essentials — filter to find what suits you.</p>
+
+    <div class="catalogue-layout">
+      <aside class="filters card" [class.filters--open]="filtersOpen()" aria-label="Product filters">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button class="filters-toggle" type="button" aria-controls="filter-form"
+                  [attr.aria-expanded]="filtersOpen()" (click)="filtersOpen.set(!filtersOpen())">
+            {{ filtersOpen() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        <form id="filter-form" [formGroup]="filters" (ngSubmit)="apply()">
+          <div class="field">
+            <label for="filter-search">Search</label>
+            <input id="filter-search" type="search" formControlName="q" placeholder="e.g. neem">
+          </div>
+
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" formControlName="category">
+              <option value="">All categories</option>
+              @for (category of categories(); track category.slug) {
+                <option [value]="category.slug">{{ category.name }} ({{ category.productCount }})</option>
+              }
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="filter-min">Min ₹</label>
+              <input id="filter-min" type="number" min="0" formControlName="minPrice" placeholder="0">
+            </div>
+            <div class="field">
+              <label for="filter-max">Max ₹</label>
+              <input id="filter-max" type="number" min="0" formControlName="maxPrice" placeholder="Any">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="filter-sort">Sort by</label>
+            <select id="filter-sort" formControlName="sort">
+              <option value="newest">Newest first</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" type="submit">Apply filters</button>
+          <button class="clear-button" type="button" (click)="clear()">Clear all</button>
+        </form>
+      </aside>
+
+      <div class="results">
+        <p class="result-count">
+          @if (!loading()) { {{ total() }} product@if (total() !== 1) {s} found }
+        </p>
+
+        @if (loading()) {
+          <div class="grid">
+            @for (item of [1, 2, 3, 4, 5, 6]; track item) { <div class="skeleton"></div> }
+          </div>
+        } @else if (error()) {
+          <div class="state-box">
+            <strong>We couldn't load products.</strong>
+            <p>Check your connection and try again.</p>
+            <button class="btn-primary" type="button" (click)="ngOnInit()">Retry</button>
+          </div>
+        } @else if (items().length === 0) {
+          <div class="state-box">
+            <strong>No products match these filters.</strong>
+            <p>Try widening your search or clearing a filter.</p>
+            <button class="btn-primary" type="button" (click)="clear()">Clear filters</button>
+          </div>
+        } @else {
+          <div class="grid">
+            @for (product of items(); track product.id) {
+              <app-product-card [product]="product" />
+            }
+          </div>
+
+          @if (totalPages() > 1) {
+            <nav class="pagination" aria-label="Pagination">
+              <button type="button" [disabled]="page() === 0" (click)="goToPage(page() - 1)">← Previous</button>
+              @for (p of pages; track p) {
+                <button type="button" [class.active]="p === page()" (click)="goToPage(p)">{{ p + 1 }}</button>
+              }
+              <button type="button" [disabled]="page() >= totalPages() - 1" (click)="goToPage(page() + 1)">Next →</button>
+            </nav>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Jothi Enterprises · Secure checkout</span>
+    <h1>Checkout</h1>
+
+    @if (loading()) {
+      <div class="state-box">Preparing your checkout…</div>
+    } @else if (error()) {
+      <div class="state-box">
+        <strong>{{ error() }}</strong>
+        <p>Add a delivery address and items to your cart, then try again.</p>
+        <div class="state-actions">
+          <a class="btn-primary" routerLink="/cart">Go to cart</a>
+          <a class="btn-ghost" routerLink="/addresses" [queryParams]="{ returnUrl: '/checkout' }">Manage addresses</a>
+        </div>
+      </div>
+    } @else if (summary(); as order) {
+      <div class="checkout-layout">
+        <div>
+          <article class="card block">
+            <h2>1. Delivery address</h2>
+            @if (addresses().length === 0) {
+              <div class="form-alert" role="alert">A delivery address is required to place an order.</div>
+              <p>You have no saved addresses.</p>
+              <a class="btn-ghost" routerLink="/addresses" [queryParams]="{ returnUrl: '/checkout' }">Add an address</a>
+            } @else {
+              <label for="checkout-address">Choose an address</label>
+              <select id="checkout-address" (change)="onAddressChange($any($event.target).value)">
+                @for (address of addresses(); track address.id) {
+                  <option [value]="address.id" [selected]="address.id === selectedAddress()">
+                    {{ address.label }} — {{ address.recipientName }}, {{ address.city }} {{ address.postalCode }}
+                  </option>
+                }
+              </select>
+              <p class="address-lines">
+                {{ order.address.line1 }}@if (order.address.line2) {, {{ order.address.line2 }}}<br>
+                {{ order.address.city }}, {{ order.address.state }} {{ order.address.postalCode }} · {{ order.address.country }}<br>
+                {{ order.address.recipientName }} · {{ order.address.phone }}
+              </p>
+              <a class="text-link" routerLink="/addresses" [queryParams]="{ returnUrl: '/checkout' }">Manage addresses</a>
+            }
+          </article>
+
+          <article class="card block">
+            <h2>2. Your items</h2>
+            @for (item of order.items; track item.variantId) {
+              <div class="line-item">
+                <img [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.productName">
+                <div>
+                  <strong>{{ item.productName }}</strong>
+                  <span>{{ item.variantName }} · Qty {{ item.quantity }}</span>
+                </div>
+                <strong>₹{{ item.lineTotal }}</strong>
+              </div>
+            }
+          </article>
+
+          <article class="card block">
+            <h2>3. Payment</h2>
+            @if (actionError()) { <div class="form-alert" role="alert">{{ actionError() }}</div> }
+            <div class="payment-options" role="radiogroup" aria-label="Payment method">
+              <label class="payment-option" [class.payment-option--active]="paymentMethod() === 'COD'">
+                <input type="radio" name="paymentMethod" value="COD"
+                       [checked]="paymentMethod() === 'COD'" (change)="paymentMethod.set('COD')">
+                <span><strong>Cash on delivery</strong><small>Pay in cash when your order arrives.</small></span>
+              </label>
+            </div>
+            <div class="payment-info">
+              <strong>Other payment methods</strong>
+              <p>UPI, credit/debit cards and net banking are not processed on this website yet. To pay online, message us on WhatsApp and we will share the details.</p>
+              <a class="text-link" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Ask about online payment on WhatsApp</a>
+            </div>
+            @if (paymentMethod() === 'COD') {
+              <p class="notice">Your order is confirmed now. Please keep exact change ready at delivery.</p>
+            }
+            <button class="btn-primary" type="button" [disabled]="placing() || addresses().length === 0" (click)="placeOrder()">
+              {{ placing() ? 'Creating your order…' : 'Place order (Cash on delivery)' }}
+            </button>
+          </article>
+        </div>
+
+        <aside class="card summary">
+          <h2>Order summary</h2>
+          <dl>
+            <div><dt>Subtotal</dt><dd>₹{{ order.subtotal }}</dd></div>
+            @if (order.discount > 0) {
+              <div class="discount"><dt>Coupon ({{ order.couponCode }})</dt><dd>− ₹{{ order.discount }}</dd></div>
+            }
+            <div><dt>Delivery</dt><dd>{{ order.deliveryCharge === 0 ? 'FREE' : '₹' + order.deliveryCharge }}</dd></div>
+            <div><dt>GST (18%)</dt><dd>₹{{ order.tax }}</dd></div>
+            <div class="grand"><dt>To pay</dt><dd>₹{{ order.total }}</dd></div>
+          </dl>
+          <p class="fine-print">All amounts are calculated on the server. Prices in INR.</p>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

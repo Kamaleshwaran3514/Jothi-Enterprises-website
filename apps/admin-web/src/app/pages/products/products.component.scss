@@ -1,0 +1,23 @@
+@use 'tokens' as *;
+
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: $space-5; h1 { font-size: 1.8rem; margin: 0; } }
+.alert { padding: $space-3 $space-4; background: $cream; border-left: 3px solid $gold; color: $muted; font-size: 0.85rem; margin-bottom: $space-4; }
+.panel { padding: $space-5; margin-bottom: $space-5;
+  h2 { font-size: 1.2rem; }
+  label { display: grid; gap: $space-2; font-size: 0.82rem; font-weight: 600; color: $forest; }
+  input, select, textarea { width: 100%; min-height: 40px; padding: $space-2; border: 1px solid $line; border-radius: $radius-sm; background: $white; font-family: $font-body; }
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: $space-4; .wide { grid-column: 1 / -1; } }
+.checks { display: flex; gap: $space-5; margin-top: $space-4; label { display: flex; align-items: center; gap: $space-2; } input { width: auto; min-height: auto; } }
+.form-actions { display: flex; gap: $space-3; margin-top: $space-5; }
+.table-wrap { padding: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th { text-align: left; color: $muted; font-weight: 500; padding: $space-3; border-bottom: 1px solid $line; }
+td { padding: $space-3; border-bottom: 1px solid $line; vertical-align: middle; small { color: $muted; } }
+.right { text-align: right; }
+.tag { display: inline-block; margin-right: 4px; padding: 2px 7px; border-radius: $radius-pill; background: rgba($herbal, 0.14); color: $forest; font-size: 0.7rem; &--off { background: rgba($error, 0.12); color: $error; } }
+.actions { display: flex; gap: $space-2; white-space: nowrap;
+  button { padding: 5px 8px; border: 1px solid $line; border-radius: 4px; background: $white; color: $forest; font-size: 0.75rem; cursor: pointer; }
+  .danger { color: $error; }
+}
+.empty { padding: $space-6; color: $muted; }

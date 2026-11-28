@@ -1,0 +1,28 @@
+@use 'tokens' as *;
+
+.dashboard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: $space-4; margin-bottom: $space-6;
+  h1 { font-size: 1.9rem; overflow-wrap: normal; } p { color: $muted; margin: 0; } }
+
+@include down($bp-md) {
+  .dashboard-head { flex-direction: column; align-items: stretch; gap: $space-3; }
+}
+.status { padding: $space-2 $space-3; border-radius: $radius-pill; background: $cream; color: $muted; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+  &--online { background: rgba($success, 0.12); color: $success-text; }
+  &--offline { background: rgba($error, 0.12); color: $error; } }
+
+.metrics { @include auto-grid(220px, $space-4); margin-bottom: $space-5; }
+.metric { display: grid; gap: $space-2; padding: $space-5;
+  span { color: $muted; font-size: 0.82rem; }
+  strong { font-family: $font-heading; font-size: 1.8rem; color: $forest; }
+  small { color: $herbal; font-size: 0.75rem; } }
+
+.recent { padding: $space-5;
+  &__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: $space-4; h2 { font-size: 1.2rem; margin: 0; } a { color: $herbal; font-size: 0.85rem; font-weight: 600; } }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { text-align: left; color: $muted; font-weight: 500; padding: $space-2; border-bottom: 1px solid $line; }
+  td { padding: $space-3 $space-2; border-bottom: 1px solid $line; }
+  .right { text-align: right; }
+  a { color: $forest; font-weight: 600; }
+}
+.empty { color: $muted; font-size: 0.9rem; }
+.loading { padding: $space-6; color: $muted; }

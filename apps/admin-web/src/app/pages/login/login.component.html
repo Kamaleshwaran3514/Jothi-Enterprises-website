@@ -1,0 +1,45 @@
+<section class="auth-page">
+  <aside class="auth-brand" aria-label="About the Jothi Enterprises admin console">
+    <div class="auth-brand__top">
+      <img src="brand/logo-mark.svg" alt="" width="52" height="52">
+      <span>Jothi Enterprises</span>
+    </div>
+
+    <div class="auth-brand__body">
+      <span class="eyebrow">Admin console</span>
+      <h2>Run your store with confidence.</h2>
+      <p>Everything you need to manage a single-seller herbal business, in one secure place.</p>
+      <ul>
+        <li>Fulfil orders and track payments</li>
+        <li>Manage products, stock and categories</li>
+        <li>Understand customers and sales</li>
+      </ul>
+    </div>
+
+    <p class="auth-brand__foot">Herbal &amp; natural products · Jothi Enterprises</p>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-card card">
+      <img class="auth-card__logo" src="brand/logo.svg" alt="Jothi Enterprises" width="180" height="40">
+
+      <header class="auth-card__head">
+        <span class="eyebrow">Secure sign in</span>
+        <h1>Administrator sign in</h1>
+        <p>Use your authorised Jothi Enterprises Google account to continue.</p>
+      </header>
+
+      @if (!ready()) {
+        <div class="alert" role="alert">Google sign-in is not configured on this server yet.</div>
+      } @else {
+        @if (google.error()) { <div class="alert alert--error" role="alert">{{ google.error() }}</div> }
+        <div id="google-signin-button" class="google-signin-button"></div>
+        <p class="hint">Only the authorised administrator account can access this console.</p>
+      }
+    </div>
+
+    <footer class="auth-panel__foot">
+      <p class="auth-panel__note">Jothi Enterprises · Single seller. Admin access is provisioned by an operator, never by public registration.</p>
+    </footer>
+  </div>
+</section>

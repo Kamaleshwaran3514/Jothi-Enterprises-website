@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Jothi Enterprises</span>
+    <h1>Your wishlist</h1>
+
+    @if (notice()) { <div class="form-success" role="status">{{ notice() }}</div> }
+
+    @if (loading()) {
+      <div class="state-box">Loading your wishlist…</div>
+    } @else if (error()) {
+      <div class="state-box">
+        <strong>We couldn't load your wishlist.</strong>
+        <button class="btn-primary" type="button" (click)="load()">Retry</button>
+      </div>
+    } @else if (items().length === 0) {
+      <div class="state-box">
+        <strong>Nothing saved yet.</strong>
+        <p>Tap the heart on a product to save it here.</p>
+        <a class="btn-primary" routerLink="/products">Browse products</a>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (item of items(); track item.productId) {
+          <article class="card tile">
+            <a [routerLink]="['/product', item.slug]">
+              <img [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.name">
+            </a>
+            <div class="body">
+              <span class="muted">{{ item.categoryName || 'Herbal' }}</span>
+              <h3><a [routerLink]="['/product', item.slug]">{{ item.name }}</a></h3>
+              <p>{{ item.shortDescription }}</p>
+              <strong>₹{{ item.price }}</strong>
+              <div class="actions">
+                <button class="btn-primary" type="button" (click)="addToCart(item)">Move to cart</button>
+                <button class="remove" type="button" (click)="remove(item.productId)">Remove</button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

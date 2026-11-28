@@ -1,0 +1,30 @@
+<div class="page auth-page">
+  <div class="appbar"><a routerLink="/login" class="back">← Back</a><h2>Create account</h2></div>
+  <img src="brand/logo.svg" alt="Jothi Enterprises" class="logo">
+
+  @if (stage() === 'details') {
+    <h1>Join Jothi Enterprises</h1>
+    <p class="muted">Your account is activated only after OTP verification.</p>
+    @if (error()) { <p class="error">{{ error() }}</p> }
+    <form [formGroup]="form" (ngSubmit)="sendOtp()" novalidate class="auth-form">
+      <input class="je-input" formControlName="fullName" type="text" placeholder="Full name">
+      <input class="je-input" formControlName="mobile" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
+      <input class="je-input" formControlName="email" type="email" placeholder="Email (optional)">
+      <button class="je-button" type="submit" [disabled]="busy()">{{ busy() ? 'Sending OTP…' : 'Send OTP' }}</button>
+    </form>
+    <a class="je-button je-button--clear" routerLink="/login">Already registered? Sign in</a>
+  } @else {
+    <h1>Verify your number</h1>
+    <p class="muted">OTP sent to {{ maskedMobile() }}.</p>
+    @if (notice()) { <p class="success">{{ notice() }}</p> }
+    @if (error()) { <p class="error">{{ error() }}</p> }
+    <app-otp-input [value]="otp()" (valueChange)="otp.set($event)"></app-otp-input>
+    <button class="je-button" type="button" [disabled]="busy() || otp().length !== 6" (click)="verify()">
+      {{ busy() ? 'Verifying…' : 'Verify & create account' }}
+    </button>
+    <div class="resend">
+      <button class="je-button je-button--clear" type="button" [disabled]="countdown() > 0 || busy()" (click)="resend()">Resend OTP</button>
+      @if (countdown() > 0) { <span class="muted">Available in {{ countdown() }}s</span> }
+    </div>
+  }
+</div>

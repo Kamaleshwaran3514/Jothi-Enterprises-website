@@ -1,0 +1,74 @@
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Jothi Enterprises</span>
+    <h1>Your cart</h1>
+
+    @if (loading()) {
+      <div class="state-box">Loading your cart…</div>
+    } @else if (error()) {
+      <div class="state-box">
+        <strong>We couldn't load your cart.</strong>
+        <button class="btn-primary" type="button" (click)="load()">Retry</button>
+      </div>
+    } @else if (!cart() || cart()!.items.length === 0) {
+      <div class="state-box">
+        <strong>Your cart is empty.</strong>
+        <p>Explore the Jothi Enterprises collection and add something natural.</p>
+        <a class="btn-primary" routerLink="/products">Browse products</a>
+      </div>
+    } @else if (cart(); as basket) {
+      <div class="cart-layout">
+        <div class="items">
+          @for (item of basket.items; track item.variantId) {
+            <article class="item card">
+              <img [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.productName">
+              <div class="item-info">
+                <a [routerLink]="['/product', item.productSlug]">{{ item.productName }}</a>
+                <span class="muted">{{ item.variantName }} · {{ item.sku }}</span>
+                <span class="muted">₹{{ item.unitPrice }} each · {{ item.availableQuantity }} available</span>
+              </div>
+              <div class="quantity">
+                <button type="button" [disabled]="busy()" (click)="update(item.variantId, item.quantity - 1)" aria-label="Decrease quantity">−</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" [disabled]="busy() || item.quantity >= item.availableQuantity" (click)="update(item.variantId, item.quantity + 1)" aria-label="Increase quantity">+</button>
+              </div>
+              <strong class="line-total">₹{{ item.lineTotal }}</strong>
+              <button class="remove" type="button" [disabled]="busy()" (click)="remove(item.variantId)" aria-label="Remove item">✕</button>
+            </article>
+          }
+          <button class="clear-button" type="button" [disabled]="busy()" (click)="clear()">Clear cart</button>
+        </div>
+
+        <aside class="summary card">
+          <h2>Order summary</h2>
+          <dl>
+            <div><dt>Subtotal</dt><dd>₹{{ basket.subtotal }}</dd></div>
+            @if (basket.discount > 0) {
+              <div class="discount"><dt>Coupon ({{ basket.couponCode }})</dt><dd>− ₹{{ basket.discount }}</dd></div>
+            }
+            <div><dt>Delivery</dt><dd>{{ basket.deliveryCharge === 0 ? 'FREE' : '₹' + basket.deliveryCharge }}</dd></div>
+            <div><dt>GST (18%)</dt><dd>₹{{ basket.tax }}</dd></div>
+            <div class="grand"><dt>Total</dt><dd>₹{{ basket.total }}</dd></div>
+          </dl>
+
+          <div class="coupon">
+            @if (basket.couponCode) {
+              <p>Coupon applied: <strong>{{ basket.couponCode }}</strong></p>
+              <button class="text-button" type="button" (click)="removeCoupon()">Remove coupon</button>
+            } @else {
+              <label for="coupon-code">Coupon code</label>
+              <div class="coupon-row">
+                <input #couponInput id="coupon-code" type="text" placeholder="WELCOME10">
+                <button class="btn-primary" type="button" [disabled]="busy()" (click)="applyCoupon(couponInput.value)">Apply</button>
+              </div>
+              @if (couponError()) { <p class="field-error">{{ couponError() }}</p> }
+              <p class="hint">Try WELCOME10 (10% off above ₹299) or HERBAL100 (₹100 off above ₹799).</p>
+            }
+          </div>
+
+          <a class="btn-primary checkout-button" routerLink="/checkout">Continue to checkout</a>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

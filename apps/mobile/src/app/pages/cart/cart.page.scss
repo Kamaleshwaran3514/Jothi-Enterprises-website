@@ -1,0 +1,10 @@
+@use 'tokens' as *;
+.qty { display: flex; align-items: center; gap: 2px; .btn { min-height: 30px; padding: 0 6px; } }
+.coupon { display: flex; gap: $space-2; align-items: center; margin-block: $space-5; .input { flex: 1; } }
+.totals { display: grid; gap: $space-3; margin-bottom: $space-5;
+  div { display: flex; justify-content: space-between; gap: $space-3; font-size: 0.9rem; }
+  span { color: $muted; }
+  .discount { color: $success; }
+  .grand { padding-top: $space-3; border-top: 1px solid $line; font-size: 1.1rem; color: $forest; }
+}
+.notice { color: $success; font-size: 0.85rem; }

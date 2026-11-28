@@ -1,0 +1,111 @@
+<section class="section detail-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a><span>/</span><a routerLink="/products">Shop</a>
+      @if (product(); as current) { <span>/</span><span>{{ current.name }}</span> }
+    </nav>
+
+    @if (loading()) {
+      <div class="skeleton-detail"></div>
+    } @else if (error()) {
+      <div class="state-box">
+        <strong>This product isn't available.</strong>
+        <p>It may have been removed or the link is incorrect.</p>
+        <a class="btn-primary" routerLink="/products">Back to shop</a>
+      </div>
+    } @else if (product(); as item) {
+      <div class="detail-grid">
+        <div class="gallery">
+          <div class="gallery__main">
+            <img [src]="selectedImage()" [alt]="item.name">
+          </div>
+          @if (item.images.length > 1) {
+            <div class="gallery__thumbs">
+              @for (image of item.images; track image.url) {
+                <button type="button" [class.active]="selectedImage() === image.url" (click)="selectImage(image.url)"
+                        [attr.aria-label]="'Show image ' + ($index + 1)">
+                  <img [src]="image.url" [alt]="image.altText">
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="info">
+          <span class="eyebrow">{{ item.categoryName || 'Herbal products' }}</span>
+          <h1>{{ item.name }}</h1>
+
+          <div class="rating">
+            @if (item.reviewCount > 0) {
+              <span aria-hidden="true">★</span> {{ item.rating }}
+              <span class="muted">({{ item.reviewCount }} reviews)</span>
+            } @else {
+              <span class="muted">No reviews yet</span>
+            }
+          </div>
+
+          <div class="price">
+            <strong>₹{{ item.price }}</strong>
+            @if (item.compareAtPrice) {
+              <del>₹{{ item.compareAtPrice }}</del>
+              <span class="save">Save ₹{{ item.compareAtPrice - item.price }}</span>
+            }
+          </div>
+
+          <p class="short">{{ item.shortDescription }}</p>
+
+          <p class="stock" [class.stock--out]="!item.inStock">
+            {{ item.inStock ? '✓ In stock — ready to dispatch' : 'Currently out of stock' }}
+          </p>
+
+          <div class="buy-actions">
+            <button class="btn-primary add-to-cart" type="button" [disabled]="busy() || !item.inStock" (click)="addToCart()">
+              {{ busy() ? 'Adding…' : (item.inStock ? 'Add to cart' : 'Out of stock') }}
+            </button>
+            <button class="wishlist-button" type="button" [class.saved]="saved" (click)="toggleWishlist()"
+                    [attr.aria-label]="saved ? 'Remove from wishlist' : 'Save to wishlist'">
+              {{ saved ? '♥ Saved' : '♡ Save' }}
+            </button>
+          </div>
+          @if (notice()) { <p class="notice" role="status">{{ notice() }}</p> }
+
+          <div class="facts card">
+            <h2>Product details</h2>
+            <dl>
+              <div><dt>Brand</dt><dd>{{ item.brand || 'Jothi Enterprises' }}</dd></div>
+              <div><dt>Category</dt><dd>{{ item.categoryName || 'Herbal' }}</dd></div>
+              @for (variant of item.variants; track variant.id) {
+                <div>
+                  <dt>SKU</dt>
+                  <dd>{{ variant.sku }} · {{ variant.availableQuantity }} available</dd>
+                </div>
+              } @empty {
+                <div><dt>SKU</dt><dd>—</dd></div>
+              }
+            </dl>
+          </div>
+
+          <div class="description">
+            <h2>About this product</h2>
+            <p>{{ item.description }}</p>
+          </div>
+
+          <div class="review-box">
+            <h2>Rate this product</h2>
+            <div class="stars" role="radiogroup" aria-label="Rating">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <button type="button" class="star" [class.star--active]="star <= rating()"
+                        [attr.aria-label]="star + ' stars'" (click)="rating.set(star)">★</button>
+              }
+            </div>
+            <input type="text" [value]="reviewTitle()" (input)="reviewTitle.set($any($event.target).value)" placeholder="Review title (optional)">
+            <textarea rows="3" [value]="reviewComment()" (input)="reviewComment.set($any($event.target).value)" placeholder="Tell others what you think"></textarea>
+            <button class="btn-primary button-small" type="button" [disabled]="reviewBusy()" (click)="submitReview()">
+              {{ reviewBusy() ? 'Submitting…' : 'Submit review' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

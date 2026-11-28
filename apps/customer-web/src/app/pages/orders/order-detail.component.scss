@@ -1,0 +1,58 @@
+@use 'tokens' as *;
+
+.dialog-backdrop { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: $space-4; background: rgba($ink, 0.5); }
+.dialog { width: 100%; max-width: 460px; padding: $space-5;
+  p { color: $muted; }
+  textarea { width: 100%; padding: $space-3; border: 1px solid $line; border-radius: $radius-sm; font-family: $font-body; resize: vertical; }
+}
+.dialog-actions { display: flex; gap: $space-3; flex-wrap: wrap; margin-top: $space-5; }
+
+.breadcrumb { display: flex; gap: $space-2; color: $muted; font-size: 0.85rem; margin-bottom: $space-5; }
+.head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: $space-4;
+  margin-bottom: $space-5;
+  h1 { font-size: 1.9rem; }
+  p { color: $muted; }
+}
+.badges { display: flex; gap: $space-2; flex-wrap: wrap; }
+.pill {
+  padding: 5px 12px; border-radius: $radius-pill; background: $cream;
+  color: $muted; font-size: 0.72rem; font-weight: 700;
+  &--paid { background: rgba($success, 0.14); color: $success; }
+}
+
+.detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: $space-5; align-items: start; }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+
+.block { padding: $space-5; margin-bottom: $space-4; h2 { font-size: 1.15rem; } }
+.line {
+  display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: $space-3;
+  padding-block: $space-3; border-bottom: 1px solid $line;
+  &:last-child { border-bottom: 0; }
+  img { width: 56px; height: 56px; object-fit: cover; border-radius: $radius-sm; background: $cream; }
+  div { display: grid; gap: 2px; }
+  span { color: $muted; font-size: 0.82rem; }
+}
+pre {
+  white-space: pre-wrap; font-family: $font-body; color: $muted;
+  font-size: 0.88rem; margin: 0;
+}
+dl { display: grid; gap: $space-3; margin: 0 0 $space-4; }
+dl div { display: flex; justify-content: space-between; gap: $space-3; font-size: 0.9rem; }
+dt { color: $muted; }
+dd { margin: 0; }
+.grand { padding-top: $space-3; border-top: 1px solid $line; font-family: $font-heading; font-size: 1.1rem; color: $forest; }
+.fine { color: $muted; font-size: 0.76rem; margin-top: $space-2; }
+.actions { display: grid; gap: $space-3; .btn-primary, .btn-ghost { width: 100%; } }
+.text-link { color: $herbal; font-size: 0.85rem; font-weight: 600; text-align: center; }
+.notice {
+  padding: $space-3 $space-4; background: $cream; border-left: 3px solid $gold;
+  color: $muted; font-size: 0.86rem; margin-bottom: $space-5;
+}
+@media (max-width: 620px) {
+  .head { flex-wrap: wrap; }
+  .head h1 { font-size: 1.6rem; }
+  .badges { justify-content: flex-start; }
+  .line { grid-template-columns: 48px minmax(0, 1fr); }
+  .line img { width: 48px; height: 48px; }
+}

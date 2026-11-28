@@ -1,0 +1,84 @@
+@use 'tokens' as *;
+
+.autocomplete {
+  position: relative;
+  display: grid;
+  gap: $space-2;
+
+  label { font-size: 0.86rem; font-weight: 600; color: $forest; }
+
+  &__control {
+    position: relative;
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 56px 0 $space-3;
+      border: 1px solid $line;
+      border-radius: $radius-sm;
+      background: $white;
+      color: $ink;
+
+      &:focus { border-color: $herbal; @include focus-ring; }
+    }
+
+    &.invalid input { border-color: $error; }
+  }
+
+  .clear {
+    position: absolute;
+    right: 34px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: $surface;
+    color: $muted;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+
+  .chevron {
+    position: absolute;
+    right: $space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $muted;
+    pointer-events: none;
+  }
+
+  &__list {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 0;
+    padding: $space-2;
+    list-style: none;
+    background: $white;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    box-shadow: $shadow-md;
+
+    button {
+      display: block;
+      width: 100%;
+      padding: $space-2 $space-3;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: $ink;
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+
+      span { color: $herbal; margin-right: $space-2; }
+      &:hover, &.highlighted { background: $cream; color: $forest; }
+    }
+  }
+}

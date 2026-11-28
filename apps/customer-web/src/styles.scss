@@ -1,0 +1,219 @@
+@use 'sass:color';
+@use 'tokens' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: $white;
+  color: $ink;
+  font-family: $font-body;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: $font-heading; color: $forest; line-height: 1.2; margin: 0 0 $space-4; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 600; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0 0 $space-4; }
+
+a { color: $forest; text-decoration: none; }
+a:hover { color: color.adjust($forest, $lightness: -6%); }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; }
+
+.container {
+  width: min(100% - 2 * $space-5, $container);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: $space-3;
+  color: $herbal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section { @include section; }
+.section--cream { background: $cream; }
+.section--surface { background: $surface; }
+
+.section-head {
+  max-width: 660px;
+  margin-bottom: $space-6;
+
+  p { color: $muted; font-size: 1.05rem; }
+}
+
+.btn-primary { @include button-primary; }
+.btn-ghost { @include button-ghost; }
+
+.card { @include card; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: $space-3 $space-4;
+  background: $forest;
+  color: $white;
+
+  &:focus { left: $space-4; top: $space-4; color: $white; }
+}
+
+.state-box {
+  @include card;
+  padding: $space-6;
+  text-align: center;
+  color: $muted;
+
+  strong { color: $forest; }
+}
+
+:focus-visible { @include focus-ring; }
+
+/* Shared authentication / form UI */
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding-block: $space-7;
+  background: linear-gradient(160deg, $cream, $surface-alt);
+}
+
+.auth-card {
+  @include card;
+  width: min(100% - 2 * $space-4, 440px);
+  padding: $space-6;
+  box-shadow: $shadow-md;
+
+  h1 { font-size: 1.8rem; margin-bottom: $space-2; }
+  > p { color: $muted; font-size: 0.92rem; }
+}
+
+.field {
+  display: grid;
+  gap: $space-2;
+  margin-bottom: $space-4;
+
+  label { font-size: 0.86rem; font-weight: 600; color: $forest; }
+
+  input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 $space-3;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    background: $white;
+    color: $ink;
+
+    &:focus { border-color: $herbal; @include focus-ring; }
+    &.invalid { border-color: $error; }
+  }
+}
+
+.field-error {
+  color: $error;
+  font-size: 0.78rem;
+}
+
+.form-alert {
+  padding: $space-3;
+  border: 1px solid rgba($error, 0.35);
+  border-radius: $radius-sm;
+  background: rgba($error, 0.06);
+  color: $error;
+  font-size: 0.85rem;
+  margin-bottom: $space-4;
+}
+
+.form-success {
+  padding: $space-3;
+  border: 1px solid rgba($success, 0.35);
+  border-radius: $radius-sm;
+  background: rgba($success, 0.07);
+  color: $success;
+  font-size: 0.85rem;
+  margin-bottom: $space-4;
+}
+
+.auth-footer {
+  margin-top: $space-5;
+  padding-top: $space-4;
+  border-top: 1px solid $line;
+  font-size: 0.88rem;
+  text-align: center;
+  color: $muted;
+
+  a { font-weight: 600; }
+}
+
+/* Fluid layout: nothing should overflow at any viewport ratio. */
+body { overflow-x: hidden; }
+
+.container { width: min(100% - 2 * clamp($space-3, 3vw, $space-5), $container); }
+
+img, svg, video { max-width: 100%; height: auto; }
+table { display: block; width: 100%; overflow-x: auto; }
+input, select, textarea, button { max-width: 100%; }
+
+.section-head { max-width: min(660px, 100%); }
+
+/* Small screens: keep type, controls and grids inside the viewport. */
+@media (max-width: 720px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.35rem; }
+  .container { width: min(100% - 2 * $space-3, $container); }
+  .btn-primary, .btn-ghost { max-width: 100%; white-space: normal; }
+  .row-actions { flex-wrap: wrap; }
+  form { min-width: 0; }
+  fieldset { min-width: 0; }
+}
+
+/* Fluid auth card and state boxes on very narrow screens. */
+@media (max-width: 380px) {
+  .auth-card { padding: $space-4; }
+  .state-box { padding: $space-4; }
+  h1 { font-size: 1.9rem; }
+}
+
+/* Professional polish: consistent rhythm, calmer surfaces, refined interactions. */
+h1, h2, h3 { letter-spacing: -0.02em; }
+.card { border-radius: $radius-md; box-shadow: $shadow-sm; transition: box-shadow 180ms ease, transform 180ms ease; }
+.card:hover { box-shadow: $shadow-md; }
+.btn-primary, .btn-ghost { transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease; }
+.btn-primary:hover, .btn-ghost:hover { transform: translateY(-1px); box-shadow: $shadow-sm; }
+img { border-radius: inherit; }
+input, select, textarea { border-radius: $radius-sm; }
+.section { padding-block: $space-7; }
+@media (max-width: 720px) { .section { padding-block: $space-5; } }
+
+/* Responsive polish: readable headings, safe areas and comfortable touch targets. */
+h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
+.container { padding-inline: max(0px, env(safe-area-inset-left)) max(0px, env(safe-area-inset-right)); }
+.auth-page { min-height: 100dvh; }
+.card { min-width: 0; }
+button, a.btn-primary, a.btn-ghost { -webkit-tap-highlight-color: transparent; }
+
+@include down($bp-sm) {
+  .section-head p { font-size: 1rem; }
+  .row-actions, .dialog-actions { display: grid; gap: $space-3; }
+  .row-actions > *, .dialog-actions > * { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

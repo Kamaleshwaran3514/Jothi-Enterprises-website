@@ -1,0 +1,65 @@
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Analytics</span>
+    <h1>Reports</h1>
+    <p>A snapshot of sales, customers and catalogue health.</p>
+  </div>
+  <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
+</div>
+
+@if (error()) { <div class="alert alert--error" role="alert">{{ error() }}</div> }
+
+@if (loading()) {
+  <div class="card empty">Loading reports…</div>
+} @else if (data(); as report) {
+  <div class="metrics">
+    @for (metric of metrics(); track metric.label) {
+      <article class="card metric">
+        <span>{{ metric.label }}</span>
+        <strong>{{ metric.value }}</strong>
+        <small>{{ metric.note }}</small>
+      </article>
+    }
+  </div>
+
+  <div class="detail-grid">
+    <section class="card section">
+      <h2>Order mix</h2>
+      <p class="hint">Share of all {{ report.totalOrders }} orders by payment outcome.</p>
+      <div class="mix">
+        @for (row of orderMix(); track row.label) {
+          <div class="mix__row">
+            <span class="mix__label">{{ row.label }}</span>
+            <div class="mix__track"><div class="mix__bar" [class]="'mix__bar--' + row.modifier" [style.width.%]="row.share"></div></div>
+            <span class="mix__value">{{ row.count }} · {{ row.share }}%</span>
+          </div>
+        } @empty {
+          <p class="empty">No orders recorded yet.</p>
+        }
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>Top products</h2>
+      @if (report.topProducts.length === 0) {
+        <p class="empty">No sales yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Product</th><th>SKU</th><th class="right">Units</th><th class="right">Revenue</th></tr></thead>
+            <tbody>
+              @for (item of report.topProducts; track item.sku) {
+                <tr>
+                  <td><strong>{{ item.name }}</strong></td>
+                  <td><code>{{ item.sku }}</code></td>
+                  <td class="right">{{ item.unitsSold }}</td>
+                  <td class="right">₹{{ item.revenue }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+}

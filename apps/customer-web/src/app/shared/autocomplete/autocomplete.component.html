@@ -1,0 +1,42 @@
+<div class="autocomplete">
+  @if (label) { <label [for]="id">{{ label }}</label> }
+
+  <div class="autocomplete__control" [class.invalid]="invalid">
+    <input
+      [id]="id"
+      type="text"
+      [value]="value"
+      [placeholder]="placeholder"
+      autocomplete="off"
+      role="combobox"
+      aria-autocomplete="list"
+      [attr.aria-expanded]="open"
+      [attr.aria-controls]="id + '-listbox'"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)"
+    >
+    @if (value) {
+      <button class="clear" type="button" (mousedown)="$event.preventDefault()" (click)="clear()" aria-label="Clear value">✕</button>
+    }
+    <span class="chevron" aria-hidden="true">⌄</span>
+  </div>
+
+  @if (open && filtered.length > 0) {
+    <ul class="autocomplete__list" [id]="id + '-listbox'" role="listbox">
+      @for (option of filtered; track option; let index = $index) {
+        <li role="option" [attr.aria-selected]="index === highlighted">
+          <button type="button"
+                  [class.highlighted]="index === highlighted"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="select(option)">
+            <span aria-hidden="true">⌕</span> {{ option }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (invalid && error) { <span class="field-error">{{ error }}</span> }
+</div>

@@ -1,0 +1,53 @@
+# Secrets / environment
+.dev.vars
+cloudflare-migration/.wrangler/
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+*.pem
+*.key
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / Angular
+node_modules/
+dist/
+cloudflare-migration/dist-worker/
+apps/*/public/brand/
+.angular/
+.nx/cache/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# Mobile (Phase 6)
+apps/mobile/android/app/build/
+apps/mobile/android/.gradle/
+apps/mobile/ios/App/Pods/
+apps/mobile/www/
+apps/mobile/dist/
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs / temp
+logs/
+*.log
+tmp/
+temp/
+backend/data/
+scripts/deploy/cloud-run-env.yaml
+.firebase/
