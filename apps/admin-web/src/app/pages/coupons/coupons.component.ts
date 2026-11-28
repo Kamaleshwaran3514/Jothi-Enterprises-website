@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AdminCoupon } from '../../core/models/admin.model';
 import { AdminApiService } from '../../core/services/admin-api.service';
@@ -15,8 +15,14 @@ export class AdminCouponsComponent implements OnInit {
 
   readonly coupons = signal<AdminCoupon[]>([]);
   readonly message = signal<string | null>(null);
+  readonly error = signal<string | null>(null);
   readonly loading = signal(true);
   readonly editingId = signal<number | null>(null);
+
+  readonly activeCount = computed(() => this.coupons().filter((c) => c.active).length);
+  readonly inactiveCount = computed(() => this.coupons().filter((c) => !c.active).length);
+  readonly totalUsed = computed(() => this.coupons().reduce((sum, c) => sum + c.usedCount, 0));
+
   readonly form = this.fb.nonNullable.group({
     code: ['', Validators.required],
     description: [''],
@@ -34,12 +40,18 @@ export class AdminCouponsComponent implements OnInit {
     this.loading.set(true);
     this.api.coupons().subscribe({
       next: (coupons) => { this.coupons.set(coupons); this.loading.set(false); },
-      error: () => { this.message.set('Could not load coupons'); this.loading.set(false); },
+      error: () => { this.error.set('Could not load coupons'); this.loading.set(false); },
     });
+  }
+
+  usagePercent(coupon: AdminCoupon): number {
+    return coupon.usageLimit ? Math.min(100, Math.round((coupon.usedCount / coupon.usageLimit) * 100)) : 0;
   }
 
   edit(coupon: AdminCoupon): void {
     this.editingId.set(coupon.id);
+    this.message.set(null);
+    this.error.set(null);
     this.form.patchValue({
       code: coupon.code,
       description: coupon.description ?? '',
@@ -52,11 +64,21 @@ export class AdminCouponsComponent implements OnInit {
     });
   }
 
+  cancel(): void {
+    this.editingId.set(null);
+    this.error.set(null);
+    this.form.reset({ code: '', description: '', discountType: 'PERCENTAGE', discountValue: 10,
+      minOrderAmount: 0, maxDiscount: '', usageLimit: '', active: true });
+  }
+
   remove(coupon: AdminCoupon): void {
     if (!confirm(`Delete coupon ${coupon.code}?`)) return;
     this.api.deleteCoupon(coupon.id).subscribe({
-      next: () => { this.message.set('Coupon deleted'); this.load(); },
-      error: (error: unknown) => this.message.set((error as { error?: { message?: string } })?.error?.message ?? 'Delete failed'),
+      next: () => { this.message.set('Coupon deleted'); this.error.set(null); this.load(); },
+      error: (error: unknown) => {
+        this.error.set((error as { error?: { message?: string } })?.error?.message ?? 'Delete failed');
+        this.message.set(null);
+      },
     });
   }
 
@@ -79,11 +101,14 @@ export class AdminCouponsComponent implements OnInit {
     action.subscribe({
       next: () => {
         this.message.set(this.editingId() ? 'Coupon updated.' : 'Coupon created.');
-        this.editingId.set(null);
-        this.form.reset({ code: '', description: '', discountType: 'PERCENTAGE', discountValue: 10, minOrderAmount: 0, maxDiscount: '', usageLimit: '', active: true });
+        this.error.set(null);
+        this.cancel();
         this.load();
       },
-      error: (error: unknown) => this.message.set((error as { error?: { message?: string } })?.error?.message ?? 'Action failed'),
+      error: (error: unknown) => {
+        this.error.set((error as { error?: { message?: string } })?.error?.message ?? 'Action failed');
+        this.message.set(null);
+      },
     });
   }
 }

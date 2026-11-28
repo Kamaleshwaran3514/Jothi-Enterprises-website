@@ -1,17 +1,71 @@
 @use 'tokens' as *;
-.page-head { margin-bottom: $space-5; h1 { font-size: 1.8rem; margin: 0; } }
-.alert { padding: $space-3 $space-4; background: $cream; border-left: 3px solid $gold; color: $muted; font-size: 0.85rem; margin-bottom: $space-4; }
-.layout { display: grid; grid-template-columns: 1fr 320px; gap: $space-4; align-items: start;
-  @media (max-width: 900px) { grid-template-columns: 1fr; } }
-.table-wrap { padding: 0; overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-th { text-align: left; color: $muted; font-weight: 500; padding: $space-3; border-bottom: 1px solid $line; }
-td { padding: $space-3; border-bottom: 1px solid $line; }
-.right { text-align: right; }
-.panel { padding: $space-5; display: grid; gap: $space-3;
-  h2 { font-size: 1.1rem; }
-  label { display: grid; gap: $space-2; font-size: 0.8rem; font-weight: 600; color: $forest; }
-  input, select { min-height: 38px; padding: $space-2; border: 1px solid $line; border-radius: $radius-sm; font-family: $font-body; }
-  .check { display: flex; align-items: center; gap: $space-2; }
-  .check input { width: auto; min-height: auto; }
+
+.page-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: $space-4;
+  margin-bottom: $space-5;
+  h1 { font-size: 1.8rem; margin: 0; }
+  p { margin: $space-1 0 0; color: $muted; font-size: 0.88rem; }
 }
+
+.stats { @include auto-grid(180px, $space-3); margin-bottom: $space-5; }
+.stat { padding: $space-4;
+  span { display: block; color: $muted; font-size: 0.78rem; }
+  strong { display: block; margin-top: $space-1; color: $forest; font-family: $font-heading; font-size: 1.6rem; }
+}
+
+.layout { display: grid; grid-template-columns: 1fr 360px; gap: $space-4; align-items: start;
+  @media (max-width: 1000px) { grid-template-columns: 1fr; }
+}
+
+.table-card { overflow: hidden; }
+.table-head {
+  display: flex; align-items: center; justify-content: space-between; gap: $space-3;
+  padding: $space-4 $space-5; border-bottom: 1px solid $line;
+  h2 { margin: 0; font-size: 1.05rem; }
+  span { color: $muted; font-size: 0.8rem; }
+}
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem;
+  th { text-align: left; color: $muted; font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; padding: $space-3 $space-4; border-bottom: 1px solid $line; }
+  td { padding: $space-3 $space-4; border-bottom: 1px solid $line; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: rgba($herbal, 0.04); }
+}
+.empty { padding: $space-6; color: $muted; text-align: center; }
+
+.code {
+  display: inline-block; padding: 3px 9px; border-radius: $radius-sm;
+  background: rgba($forest, 0.08); color: $forest;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.8rem; font-weight: 700;
+}
+td small { display: block; margin-top: 2px; color: $muted; font-size: 0.74rem; }
+.discount { color: $forest; font-weight: 700; }
+
+.usage { display: block; width: 88px; height: 5px; margin-top: 5px; border-radius: $radius-pill; background: $line; overflow: hidden;
+  span { display: block; height: 100%; background: $herbal; }
+}
+
+.status {
+  display: inline-block; padding: 4px 10px; border-radius: $radius-pill;
+  background: $surface-alt; color: $muted; font-size: 0.74rem; font-weight: 700;
+  &--active { background: rgba($success, 0.12); color: $success-text; }
+}
+
+.panel { padding: $space-5; display: grid; gap: $space-4; }
+.panel-head {
+  h2 { margin: 0; font-size: 1.1rem; }
+  p { margin: $space-1 0 0; color: $muted; font-size: 0.8rem; }
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: $space-3;
+  @media (max-width: 520px) { grid-template-columns: 1fr; }
+}
+.field { display: grid; gap: $space-1;
+  span { color: $forest; font-size: 0.8rem; font-weight: 600; }
+  input, select { width: 100%; min-height: 42px; padding: 0 $space-3; border: 1px solid $line; border-radius: $radius-sm; background: $white; color: $ink; font-family: $font-body; }
+  &--wide { grid-column: 1 / -1; }
+}
+.toggle { display: flex; align-items: center; gap: $space-2; color: $forest; font-size: 0.85rem; font-weight: 600;
+  input { width: 18px; height: 18px; accent-color: $forest; }
+}
+
+@media (max-width: 700px) { .page-head { flex-direction: column; align-items: stretch; } }

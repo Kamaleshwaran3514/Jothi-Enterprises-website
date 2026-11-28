@@ -1,45 +1,119 @@
 <div class="page-head">
-  <div><span class="eyebrow">Promotions</span><h1>Coupons</h1></div>
+  <div>
+    <span class="eyebrow">Promotions</span>
+    <h1>Coupons</h1>
+    <p>Create and manage discount codes for your store.</p>
+  </div>
   <button class="btn-ghost" type="button" (click)="load()">Refresh</button>
 </div>
-@if (message()) { <div class="alert" role="status">{{ message() }}</div> }
+
+@if (message()) { <div class="form-success" role="status">{{ message() }}</div> }
+@if (error()) { <div class="form-alert" role="alert">{{ error() }}</div> }
+
+<div class="stats">
+  <article class="card stat"><span>Total coupons</span><strong>{{ coupons().length }}</strong></article>
+  <article class="card stat"><span>Active</span><strong>{{ activeCount() }}</strong></article>
+  <article class="card stat"><span>Inactive</span><strong>{{ inactiveCount() }}</strong></article>
+  <article class="card stat"><span>Total uses</span><strong>{{ totalUsed() }}</strong></article>
+</div>
 
 <div class="layout">
-  <div class="card table-wrap">
-    @if (loading()) { <p>Loading…</p> }
-    <table>
-      <thead><tr><th>Code</th><th>Discount</th><th>Min order</th><th>Used</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody>
-        @for (coupon of coupons(); track coupon.id) {
-          <tr>
-            <td><strong>{{ coupon.code }}</strong><small>{{ coupon.description || '' }}</small></td>
-            <td>{{ coupon.discountType === 'PERCENTAGE' ? coupon.discountValue + '%' : '₹' + coupon.discountValue }}</td>
-            <td>₹{{ coupon.minOrderAmount }}</td>
-            <td>{{ coupon.usedCount }}{{ coupon.usageLimit ? ' / ' + coupon.usageLimit : '' }}</td>
-            <td>{{ coupon.active ? 'Active' : 'Inactive' }}</td>
-            <td class="row-actions">
-              <button class="link-button" type="button" (click)="edit(coupon)">Edit</button>
-              <button class="link-button danger" type="button" (click)="remove(coupon)">Delete</button>
-            </td>
-          </tr>
-        } @empty { <tr><td colspan="6">No coupons yet.</td></tr> }
-      </tbody>
-    </table>
-  </div>
+  <section class="card table-card">
+    <header class="table-head">
+      <h2>All coupons</h2>
+      <span>{{ coupons().length }} code(s)</span>
+    </header>
+
+    @if (loading()) {
+      <div class="empty">Loading coupons…</div>
+    } @else {
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Code</th><th>Discount</th><th>Min order</th><th>Used</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            @for (coupon of coupons(); track coupon.id) {
+              <tr>
+                <td>
+                  <span class="code">{{ coupon.code }}</span>
+                  <small>{{ coupon.description || 'No description' }}</small>
+                </td>
+                <td>
+                  <span class="discount">{{ coupon.discountType === 'PERCENTAGE' ? coupon.discountValue + '%' : '₹' + coupon.discountValue }}</span>
+                </td>
+                <td>₹{{ coupon.minOrderAmount }}</td>
+                <td>
+                  <strong>{{ coupon.usedCount }}</strong><small> / {{ coupon.usageLimit || 'unlimited' }}</small>
+                  @if (coupon.usageLimit) {
+                    <span class="usage"><span [style.width.%]="usagePercent(coupon)"></span></span>
+                  }
+                </td>
+                <td><span class="status" [class.status--active]="coupon.active">{{ coupon.active ? 'Active' : 'Inactive' }}</span></td>
+                <td class="row-actions">
+                  <button class="link-button" type="button" (click)="edit(coupon)">Edit</button>
+                  <button class="link-button danger" type="button" (click)="remove(coupon)">Delete</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6" class="empty">No coupons yet — create your first one using the form.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
 
   <form class="card panel" [formGroup]="form" (ngSubmit)="save()" novalidate>
-    <h2>{{ editingId() ? 'Edit coupon' : 'New coupon' }}</h2>
-    <label>Code<input type="text" formControlName="code" placeholder="WELCOME10"></label>
-    <label>Description<input type="text" formControlName="description"></label>
-    <label>Type<select formControlName="discountType"><option value="PERCENTAGE">Percentage</option><option value="FIXED">Flat amount</option></select></label>
-    <label>Discount value<input type="number" formControlName="discountValue"></label>
-    <label>Minimum order<input type="number" formControlName="minOrderAmount"></label>
-    <label>Maximum discount<input type="number" formControlName="maxDiscount"></label>
-    <label>Usage limit<input type="number" formControlName="usageLimit"></label>
-    <label class="check"><input type="checkbox" formControlName="active"> Active</label>
+    <header class="panel-head">
+      <h2>{{ editingId() ? 'Edit coupon' : 'New coupon' }}</h2>
+      <p>{{ editingId() ? 'Update the selected discount code.' : 'Add a new discount code for customers.' }}</p>
+    </header>
+
+    <div class="form-grid">
+      <label class="field">
+        <span>Code</span>
+        <input type="text" formControlName="code" placeholder="WELCOME10">
+      </label>
+      <label class="field">
+        <span>Type</span>
+        <select formControlName="discountType">
+          <option value="PERCENTAGE">Percentage</option>
+          <option value="FIXED">Flat amount</option>
+        </select>
+      </label>
+      <label class="field field--wide">
+        <span>Description</span>
+        <input type="text" formControlName="description" placeholder="Optional note for your team">
+      </label>
+      <label class="field">
+        <span>Discount value</span>
+        <input type="number" formControlName="discountValue" min="0">
+      </label>
+      <label class="field">
+        <span>Minimum order</span>
+        <input type="number" formControlName="minOrderAmount" min="0">
+      </label>
+      <label class="field">
+        <span>Maximum discount</span>
+        <input type="number" formControlName="maxDiscount" min="0">
+      </label>
+      <label class="field">
+        <span>Usage limit</span>
+        <input type="number" formControlName="usageLimit" min="0">
+      </label>
+    </div>
+
+    <label class="toggle">
+      <input type="checkbox" formControlName="active">
+      <span>Coupon is active</span>
+    </label>
+
     <div class="row-actions">
       <button class="btn-primary" type="submit">{{ editingId() ? 'Update coupon' : 'Create coupon' }}</button>
-      @if (editingId()) { <button class="btn-ghost" type="button" (click)="editingId.set(null)">Cancel</button> }
+      @if (editingId()) {
+        <button class="btn-ghost" type="button" (click)="cancel()">Cancel</button>
+      }
     </div>
   </form>
 </div>
