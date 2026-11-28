@@ -35,7 +35,7 @@
 
   img {
     width: 42px; height: 42px; flex: none;
-    border-radius: 50%; object-fit: cover; background: $white;
+    border-radius: $radius-sm; object-fit: cover; background: $white;
   }
   &__text { display: grid; gap: 1px; min-width: 0;
     strong { color: $forest; font-size: 0.78rem; overflow-wrap: anywhere; }

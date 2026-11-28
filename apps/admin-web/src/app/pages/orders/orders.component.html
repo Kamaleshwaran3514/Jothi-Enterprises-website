@@ -41,11 +41,7 @@
           <strong>{{ order.orderNumber }}</strong>
           <span>{{ order.createdAt | date: 'medium' }} · {{ order.items.length }} item(s)</span>
         </div>
-        <div class="badges">
-          <span class="pill">{{ order.status }}</span>
-          <span class="pill" [class.pill--paid]="order.paymentStatus === 'CAPTURED'">{{ order.paymentStatus }}</span>
-          <strong class="order__total">₹{{ order.total }}</strong>
-        </div>
+        <strong class="order__total">₹{{ order.total }}</strong>
       </div>
 
       <div class="items">
