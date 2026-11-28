@@ -613,6 +613,10 @@ export default {
               .filter(Boolean).map((v) => str(v)).join('\n');
           } catch { /* keep raw snapshot */ }
           return ok({ ...order, total: num(order.total), deliveryCharge: num(order.delivery_charge),
+            orderNumber: str(order.order_number), status: str(order.status),
+            paymentStatus: str(order.payment_status), paymentMethod: str(order.payment_method),
+            createdAt: str(order.created_at), updatedAt: str(order.updated_at),
+            couponCode: order.coupon_code ? str(order.coupon_code) : null,
             subtotal: num(order.subtotal), discount: num(order.discount), tax: num(order.tax),
             addressSnapshot,
             shipment: shipment ? { status: str(shipment.status), carrier: str(shipment.carrier), trackingNumber: str(shipment.tracking_number) } : null,
