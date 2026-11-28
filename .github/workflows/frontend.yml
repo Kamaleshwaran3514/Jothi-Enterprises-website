@@ -1,0 +1,61 @@
+name: Frontend CI/CD (Cloudflare Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/customer-web/**'
+      - 'apps/admin-web/**'
+      - 'shared/**'
+      - 'scripts/sync-brand.mjs'
+      - '.github/workflows/frontend.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Test and build customer app
+        working-directory: apps/customer-web
+        run: |
+          npm ci
+          npm test -- --watch=false --passWithNoTests
+          npm run build -- --configuration cloudflare
+
+      - name: Test and build admin app
+        working-directory: apps/admin-web
+        run: |
+          npm ci
+          npm test -- --watch=false --passWithNoTests
+          npm run build -- --configuration cloudflare
+
+      - name: Deploy customer site (production alias)
+        run: |
+          npx wrangler@4.168.0 pages deploy apps/customer-web/dist/customer-web/browser \
+            --project-name jothi-customer --branch main
+
+      - name: Deploy admin site (production alias)
+        run: |
+          npx wrangler@4.168.0 pages deploy apps/admin-web/dist/admin-web/browser \
+            --project-name jothi-admin --branch main
+
+      - name: Verify production sites
+        run: |
+          for url in https://jothi-customer.pages.dev/ https://jothi-admin.pages.dev/login; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+            if [ "$code" != "200" ]; then echo "$url returned $code"; exit 1; fi
+            echo "$url OK"
+          done

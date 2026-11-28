@@ -13,7 +13,7 @@ database_id = "a3af8b70-321a-4980-be1f-06d5c404378e"
 # Public/non-secret values only. Secrets are added with `wrangler secret put`.
 [vars]
 ADMIN_EMAIL = "karthikajothi711@gmail.com"
-ALLOWED_ORIGINS = "https://jothi-enterprises.pages.dev,http://localhost:4200,http://localhost:4201"
+ALLOWED_ORIGINS = "https://jothi-customer.pages.dev,https://jothi-admin.pages.dev,https://preview.jothi-customer.pages.dev,https://preview.jothi-admin.pages.dev,http://localhost:4200,http://localhost:4201"
 
 # Required secrets (never store in this file):
 #   wrangler secret put GOOGLE_CLIENT_ID

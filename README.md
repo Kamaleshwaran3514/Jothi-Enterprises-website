@@ -147,8 +147,11 @@ server to become ready, and streams startup logs to the console. Logs are also s
 
 ### 7. Production deployment
 
-Configuration is prepared but **not deployed**. See `docs/production-deployment.md` for the exact
-commands, required Firebase Console settings, and the credentials you must supply.
+The live storefront and admin console are deployed on Cloudflare Pages at
+`https://jothi-customer.pages.dev` and `https://jothi-admin.pages.dev`, backed by the
+`jothi-api` Worker and the persistent `jothi-db` D1 database. See `docs/cicd.md` for the
+GitHub Actions CI/CD setup and `docs/production-deployment.md` for the older Firebase/Cloud Run
+option (not used by the live zero-cost deployment).
 
 ### 8. MySQL with Docker (optional)
 
@@ -169,6 +172,7 @@ docker compose -f infrastructure/docker-compose.yml up -d mysql
 | 5 | Admin management screens + analytics (products, orders, customers, coupons, reviews, categories, inventory, payments, refunds, reports) | ✅ Implemented & verified |
 | 6 | Ionic Angular + Capacitor Android/iOS apps | ✅ Android implemented; iOS on macOS |
 | 7 | Docker, prod profile, logging, deployment docs | ✅ Configured (Docker not testable here) |
+| 8 | Cloudflare production deployment + GitHub Actions CI/CD | ✅ Production live & verified; workflows prepared, awaiting GitHub push/secrets |
 
 Phase 6 highlights:
 
