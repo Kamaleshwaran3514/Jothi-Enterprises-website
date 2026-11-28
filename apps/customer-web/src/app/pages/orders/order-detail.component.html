@@ -17,9 +17,9 @@
     } @else if (order(); as order) {
       <div class="head">
         <div>
-          <span class="eyebrow">Order {{ order.orderNumber }}</span>
+          <span class="eyebrow">{{ order.items.length ? (order.items[0].productName + (order.items.length > 1 ? ' & more' : '')) : 'Order details' }}</span>
           <h1>Thank you, your order is recorded</h1>
-          <p>Placed {{ order.createdAt | date: 'medium' }}</p>
+          <p>Order {{ order.orderNumber }} · Placed {{ order.createdAt | date: 'medium' }}</p>
         </div>
         <div class="badges">
           <span class="pill">{{ order.status }}</span>

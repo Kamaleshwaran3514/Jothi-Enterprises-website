@@ -60,6 +60,7 @@ export interface OrderSummary {
   paymentStatus: string;
   total: number;
   itemCount: number;
+  productNames: string;
   createdAt: string;
 }
 

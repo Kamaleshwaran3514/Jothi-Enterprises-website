@@ -578,8 +578,26 @@ export default {
           const size = Math.min(50, num(url.searchParams.get('size')) || 10);
           const total = num((await env.DB.prepare('SELECT COUNT(*) n FROM orders WHERE user_id=?').bind(user.id).first<{ n: number }>())?.n);
           const rows = await env.DB.prepare('SELECT * FROM orders WHERE user_id=? ORDER BY created_at DESC LIMIT ? OFFSET ?').bind(user.id, size, page * size).all();
-          return ok({ content: rows.results.map((o) => ({ orderNumber: str(o.order_number), status: str(o.status),
-            paymentStatus: str(o.payment_status), total: num(o.total), createdAt: str(o.created_at) })),
+          const itemInfo = new Map<number, { count: number; names: string[] }>();
+          const ids = rows.results.map((o) => num(o.id));
+          if (ids.length) {
+            const marks = ids.map(() => '?').join(',');
+            const itemRows = await env.DB.prepare(`SELECT order_id, product_name, quantity FROM order_items WHERE order_id IN (${marks}) ORDER BY id`).bind(...ids).all();
+            for (const i of itemRows.results) {
+              const orderId = num(i.order_id);
+              const info = itemInfo.get(orderId) ?? { count: 0, names: [] };
+              info.count += num(i.quantity);
+              const name = str(i.product_name);
+              if (name && !info.names.includes(name)) info.names.push(name);
+              itemInfo.set(orderId, info);
+            }
+          }
+          return ok({ content: rows.results.map((o) => {
+            const info = itemInfo.get(num(o.id));
+            return { orderNumber: str(o.order_number), status: str(o.status),
+              paymentStatus: str(o.payment_status), total: num(o.total), createdAt: str(o.created_at),
+              itemCount: info?.count ?? 0, productNames: info?.names.join(', ') || 'Order' };
+          }),
             page, size, totalElements: total, totalPages: Math.ceil(total / size), first: page === 0, last: (page + 1) * size >= total });
         }
         const orderNo = path.match(/^\/orders\/([^/]+)$/);

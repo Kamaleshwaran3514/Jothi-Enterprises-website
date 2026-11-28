@@ -21,8 +21,8 @@
         @for (order of orders(); track order.orderNumber) {
           <a class="card order" [routerLink]="['/orders', order.orderNumber]">
             <div>
-              <strong>{{ order.orderNumber }}</strong>
-              <span>{{ order.itemCount }} item(s) · {{ order.createdAt | date: 'medium' }}</span>
+              <strong>{{ order.productNames || 'Order' }}</strong>
+              <span>{{ order.orderNumber }} · {{ order.itemCount }} item(s) · {{ order.createdAt | date: 'medium' }}</span>
             </div>
             <span class="pill" [class.pill--paid]="order.paymentStatus === 'CAPTURED'">{{ order.paymentStatus }}</span>
             <strong class="total">₹{{ order.total }}</strong>
