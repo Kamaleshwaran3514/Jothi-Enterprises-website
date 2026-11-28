@@ -50,7 +50,13 @@
 
       <div class="items">
         @for (item of order.items; track item.sku) {
-          <span class="item-chip">{{ item.productName }} × {{ item.quantity }} — ₹{{ item.lineTotal }}</span>
+          <div class="item-chip">
+            <img [src]="item.imageUrl || '/brand/logo-mark.svg'" [alt]="item.productName">
+            <span class="item-chip__text">
+              <strong>{{ item.productName }}</strong>
+              <small>× {{ item.quantity }} · ₹{{ item.lineTotal }}</small>
+            </span>
+          </div>
         }
       </div>
 

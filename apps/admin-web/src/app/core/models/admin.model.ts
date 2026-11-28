@@ -83,7 +83,7 @@ export interface AdminOrder {
   status: string;
   paymentStatus: string;
   total: number;
-  items: Array<{ productName: string; sku: string; quantity: number; lineTotal: number }>;
+  items: Array<{ productName: string; sku: string; quantity: number; lineTotal: number; imageUrl?: string | null }>;
   shipment: { carrier: string | null; trackingNumber: string | null; status: string } | null;
   refunds: Array<{ id: number; status: string; amount: number }>;
   createdAt: string;

@@ -704,7 +704,7 @@ export default {
               (SELECT tracking_number FROM shipments s WHERE s.order_id=o.id ORDER BY s.id DESC LIMIT 1) AS ship_tracking,
               (SELECT status FROM shipments s WHERE s.order_id=o.id ORDER BY s.id DESC LIMIT 1) AS ship_status
              FROM orders o ORDER BY o.created_at DESC LIMIT 100`).all();
-          const itemMap = new Map<number, Array<{ productName: string; sku: string; quantity: number; lineTotal: number }>>();
+          const itemMap = new Map<number, Array<{ productName: string; sku: string; quantity: number; lineTotal: number; imageUrl: string | null }>>();
           const ids = rows.results.map((o) => num(o.id));
           if (ids.length) {
             const marks = ids.map(() => '?').join(',');
@@ -712,7 +712,8 @@ export default {
             for (const i of itemRows.results) {
               const orderId = num(i.order_id);
               const list = itemMap.get(orderId) ?? [];
-              list.push({ productName: str(i.product_name), sku: str(i.sku), quantity: num(i.quantity), lineTotal: num(i.line_total) });
+              list.push({ productName: str(i.product_name), sku: str(i.sku), quantity: num(i.quantity),
+                lineTotal: num(i.line_total), imageUrl: i.image_url ? str(i.image_url) : null });
               itemMap.set(orderId, list);
             }
           }

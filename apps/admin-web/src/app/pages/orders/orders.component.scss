@@ -28,7 +28,20 @@
   &--paid { background: rgba($success, 0.14); color: $success; }
 }
 .items { display: flex; flex-wrap: wrap; gap: $space-2; margin-block: $space-4; }
-.item-chip { padding: $space-1 $space-3; border-radius: $radius-pill; background: $surface-alt; color: $muted; font-size: 0.8rem; }
+.item-chip {
+  display: flex; align-items: center; gap: $space-2;
+  padding: $space-1 $space-3 $space-1 $space-1;
+  border-radius: $radius-pill; background: $surface-alt; color: $muted; font-size: 0.8rem;
+
+  img {
+    width: 42px; height: 42px; flex: none;
+    border-radius: 50%; object-fit: cover; background: $white;
+  }
+  &__text { display: grid; gap: 1px; min-width: 0;
+    strong { color: $forest; font-size: 0.78rem; overflow-wrap: anywhere; }
+    small { color: $muted; font-size: 0.72rem; }
+  }
+}
 .controls {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
