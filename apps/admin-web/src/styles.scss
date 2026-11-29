@@ -5,7 +5,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: $surface;
+  background: linear-gradient(135deg, #f7f8f4 0%, #eef3ec 50%, #f6f2ea 100%) fixed;
   color: $ink;
   font-family: $font-body;
   line-height: 1.6;
@@ -21,7 +21,7 @@ button, input, select, textarea { font: inherit; }
 
 .btn-primary { @include button-primary; }
 .btn-ghost { @include button-ghost; }
-.card { @include card; }
+.card { @include glass(rgba(255, 255, 255, 0.82)); }
 .eyebrow {
   display: inline-block;
   margin-bottom: $space-2;
@@ -127,6 +127,13 @@ img, svg, video { max-width: 100%; height: auto; }
 
 @media (min-width: 601px) and (max-width: 1024px) {
   .content { padding: $space-4; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card { background: $white; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card { background: $white; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

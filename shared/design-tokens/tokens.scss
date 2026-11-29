@@ -61,6 +61,17 @@ $bp-xl: 1200px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, $min), 1fr));
 }
 
+$glass-bg: rgba(255, 255, 255, 0.72);
+$glass-border: rgba(255, 255, 255, 0.65);
+
+@mixin glass($background: $glass-bg) {
+  background: $background;
+  border: 1px solid $glass-border;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 8px 32px rgba($ink, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
 @mixin focus-ring($color: $gold) {
   outline: 3px solid rgba(232, 189, 99, 0.5);
   outline-offset: 2px;

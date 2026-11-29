@@ -78,8 +78,10 @@
   min-height: $header-height;
   padding: 0 clamp($space-4, 2.5vw, $space-6);
   flex-wrap: wrap;
-  background: $white;
-  border-bottom: 1px solid $line;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
 
   strong { color: $forest; }
   &__sub { display: block; font-size: 0.75rem; color: $muted; }
