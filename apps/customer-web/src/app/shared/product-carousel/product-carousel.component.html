@@ -8,7 +8,7 @@
         <app-product-card [product]="product" />
       }
     </div>
-    <div class="carousel__group" aria-hidden="true">
+    <div class="carousel__group" aria-hidden="true" inert>
       @for (product of products(); track product.id) {
         <app-product-card [product]="product" />
       }
