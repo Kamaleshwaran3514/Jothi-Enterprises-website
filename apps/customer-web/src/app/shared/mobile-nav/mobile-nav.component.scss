@@ -2,6 +2,11 @@
 
 .mobile-nav { display: none; }
 
+@media (max-width: 380px) {
+  .mobile-nav a { font-size: 0.6rem; min-height: 54px; }
+  .mobile-nav__icon { font-size: 1.1rem; }
+}
+
 @media (max-width: 600px) {
   .mobile-nav {
     position: fixed;

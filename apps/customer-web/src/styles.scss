@@ -212,6 +212,25 @@ button, a.btn-primary, a.btn-ghost { -webkit-tap-highlight-color: transparent; }
   .row-actions > *, .dialog-actions > * { width: 100%; }
 }
 
+/* Responsive guards: nothing should exceed the viewport at any phone/tablet size. */
+html, body { max-width: 100%; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+.container > *, .card, form, section > div { min-width: 0; }
+
+@media (max-width: 380px) {
+  .container { width: calc(100% - 1.25rem); }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.25rem; }
+  .section { padding-block: $space-4; }
+  .btn-primary, .btn-ghost { padding-inline: $space-4; font-size: 0.85rem; }
+  .card { padding: $space-4; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .container { width: min(100% - 2rem, $container); }
+  .section { padding-block: $space-6; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

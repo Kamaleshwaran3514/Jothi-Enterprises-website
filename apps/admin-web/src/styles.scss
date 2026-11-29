@@ -114,6 +114,21 @@ button, a.btn-primary, a.btn-ghost { -webkit-tap-highlight-color: transparent; }
   .field, .field-row, .form-grid { min-width: 0; }
 }
 
+/* Responsive guards for phones and tablets. */
+html, body { max-width: 100%; }
+img, svg, video { max-width: 100%; height: auto; }
+.card, form, section > div { min-width: 0; }
+
+@media (max-width: 380px) {
+  h1 { font-size: 1.5rem; }
+  .content { padding: $space-3; }
+  .data-table { min-width: 480px; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .content { padding: $space-4; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

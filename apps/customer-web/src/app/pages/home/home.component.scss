@@ -35,6 +35,12 @@
   }
 }
 
+@media (max-width: 380px) {
+  .hero-art { min-height: 220px; }
+  .hero-art__slot { width: 44%; }
+  .hero-points { gap: $space-2; font-size: 0.78rem; }
+}
+
 @media (max-width: 600px) {
   .hero-art { min-height: 280px; }
   .hero-art__orbit { width: 104%; }
